@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamOff Sync | Gestionale Ferie Aziendale Zero-Knowledge</title>
+  <meta name="description" content="Gestisci ferie, permessi e monte ore del personale in totale conformità GDPR. Dati 100% sul tuo Google Drive.">
+  <style>
+    :root {
+      --navy: #0F254B;
+      --navy-light: #18366b;
+      --teal: #00A88F;
+      --teal-dark: #008f79;
+      --coral: #F15A3E;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-text { font-size: 22px; font-weight: 800; }
+    nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 14px; transition: color 0.15s; }
+    nav a:hover { color: var(--teal); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff !important;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 5% 60px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 15px 35px rgba(15,37,75,0.1);
+      border-top: 5px solid var(--teal);
+      text-align: center;
+    }
+
+    /* Sections */
+    section { padding: 65px 5%; max-width: 1180px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 30px; color: var(--navy); margin-bottom: 10px; }
+    .section-title p { color: var(--muted); font-size: 16px; max-width: 650px; margin: 0 auto; }
+
+    /* Features Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15,37,75,0.05);
+      border-left: 4px solid var(--navy);
+    }
+    .feature-card.teal { border-left-color: var(--teal); }
+    .feature-card.coral { border-left-color: var(--coral); }
+    .feature-card h3 { color: var(--navy); font-size: 18px; margin-bottom: 10px; }
+    .feature-card p { color: var(--muted); font-size: 14px; }
+
+    /* Zero-Knowledge Banner */
+    .zk-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 45px 40px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .zk-box h2 { font-size: 28px; margin-bottom: 14px; }
+    .zk-box p { color: #cbd5e1; font-size: 15px; margin-bottom: 12px; }
+    .zk-list { list-style: none; margin-top: 15px; }
+    .zk-list li { margin-bottom: 8px; font-size: 14px; color: #e2e8f0; }
+    .zk-list li::before { content: "✓ "; color: var(--teal); font-weight: bold; margin-right: 6px; }
+
+    /* Pricing */
+    .pricing-card {
+      background: var(--card);
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 12px 30px rgba(15,37,75,0.08);
+      border-top: 5px solid var(--coral);
+      text-align: center;
+    }
+    .price-tag { font-size: 38px; font-weight: 800; color: var(--navy); margin: 14px 0 6px; }
+    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .pricing-list { list-style: none; text-align: left; margin-bottom: 28px; }
+    .pricing-list li { padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .pricing-list li::before { content: "✓"; color: var(--teal); font-weight: bold; margin-right: 10px; }
+
+    /* Contatti & Privacy */
+    .legal-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 14px rgba(15,37,75,0.05);
+      border: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #334155;
+    }
+    .legal-box h3 { color: var(--navy); margin: 18px 0 8px; font-size: 16px; }
+    .legal-box h3:first-child { margin-top: 0; }
+
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 5%;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    footer a { color: #fff; text-decoration: none; margin: 0 10px; }
+
+    @media (max-width: 820px) {
+      .hero, .zk-box { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="brand">
+      <svg width="36" height="36" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="24" width="80" height="74" rx="12" fill="#ffffff" stroke="#0F254B" stroke-width="7"/>
+        <path d="M20 38 Q20 24 34 24 L86 24 Q100 24 100 38 L100 46 L20 46 Z" fill="#F15A3E"/>
+        <circle cx="45" cy="64" r="6" fill="none" stroke="#0F254B" stroke-width="4.5"/>
+        <circle cx="75" cy="64" r="6" fill="none" stroke="#0F254B" stroke-width="4.5"/>
+        <circle cx="60" cy="72" r="7.5" fill="#ffffff" stroke="#00A88F" stroke-width="5"/>
+      </svg>
+      <span class="brand-text"><span style="color:#0F254B">Team</span><span style="color:#F15A3E">Off</span> <span style="color:#00A88F">Sync</span></span>
+    </a>
+    <nav>
+      <a href="#funzionalita">Funzionalità</a>
+      <a href="#sicurezza">Sicurezza GDPR</a>
+      <a href="#prezzi">Licenza</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#contatti" class="btn btn-sm">Richiedi Attivazione</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge">100% Cloud su Google Workspace &bull; Zero-Knowledge</span>
+      <h1>Il gestionale ferie aziendale semplice, veloce e riservato.</h1>
+      <p>
+        Elimina fogli volanti ed email disperse. Con <strong>TeamOff Sync</strong> ogni dipendente pianifica le proprie ferie con calcolo automatico delle ore maturate e residue, mentre il database resta esclusivamente sul <strong>tuo Google Drive</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#contatti" class="btn">Attiva per la tua Azienda</a>
+        <a href="#funzionalita" class="btn btn-navy">Scopri le Funzionalità</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <svg width="240" height="135" viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg">
+        <path d="M115 32 A 54 54 0 0 1 156 14" fill="none" stroke="#0F254B" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="154,6 168,15 153,23" fill="#0F254B"/>
+        <path d="M174 16 A 54 54 0 0 1 212 68" fill="none" stroke="#00A88F" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="220,66 211,80 203,65" fill="#00A88F"/>
+        <path d="M206 84 A 54 54 0 0 1 154 112" fill="none" stroke="#00A88F" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="156,120 142,111 157,103" fill="#00A88F"/>
+        <path d="M138 108 A 54 54 0 0 1 108 56" fill="none" stroke="#0F254B" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="100,58 109,44 117,59" fill="#0F254B"/>
+        <rect x="131" y="34" width="58" height="54" rx="8" fill="#ffffff" stroke="#0F254B" stroke-width="4.5"/>
+        <path d="M131 44 Q131 34 141 34 L179 34 Q189 34 189 44 L189 49 L131 49 Z" fill="#F15A3E"/>
+        <rect x="144" y="27" width="6" height="13" rx="3" fill="#ffffff" stroke="#0F254B" stroke-width="3.5"/>
+        <rect x="170" y="27" width="6" height="13" rx="3" fill="#ffffff" stroke="#0F254B" stroke-width="3.5"/>
+        <circle cx="148" cy="61" r="4.5" fill="none" stroke="#0F254B" stroke-width="3"/>
+        <circle cx="172" cy="61" r="4.5" fill="none" stroke="#0F254B" stroke-width="3"/>
+        <circle cx="160" cy="67" r="5.5" fill="#ffffff" stroke="#0F254B" stroke-width="3.2"/>
+        <path d="M148 87 C148 77 172 77 172 87" fill="#ffffff" stroke="#0F254B" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="160" y="148" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="27">
+          <tspan fill="#0F254B">Team</tspan><tspan fill="#F15A3E">Off</tspan><tspan fill="#00A88F"> Sync</tspan>
+        </text>
+        <text x="160" y="165" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.6" fill="#0F254B">
+          VACATION &amp; LEAVE MANAGEMENT
+        </text>
+      </svg>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 10px;">
+        Accesso sicuro con codice OTP via email &bull; Nessuna app da installare &bull; Stampa PDF immediata
+      </p>
+    </div>
+  </div>
+
+  <!-- FUNZIONALITÀ -->
+  <section id="funzionalita">
+    <div class="section-title">
+      <h2>Tutto ciò che serve per gestire le ferie del team</h2>
+      <p>Progettato per PMI, studi professionali e uffici amministrativi che vogliono ordine senza abbonamenti complessi.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card teal">
+        <h3>Calcolo Automatico Ore e Residui</h3>
+        <p>Supporta orari full-time, part-time e turni personalizzati giorno per giorno (Lun–Sab), gestendo anche il riporto delle ferie godute nell'anno precedente.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Piano Ferie Globale &amp; Criticità</h3>
+        <p>Visualizza a colpo d'occhio tutte le assenze aziendali su calendario annuale, con avviso cromatico personalizzabile quando troppi colleghi sono assenti insieme.</p>
+      </div>
+      <div class="feature-card coral">
+        <h3>Accesso Rapido con OTP Email</h3>
+        <p>Nessuna password da ricordare per i dipendenti: inseriscono la propria email aziendale, ricevono un codice OTP istantaneo e gestiscono il proprio piano da PC o smartphone.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Riepilogo Ore Pronto per Paghe</h3>
+        <p>Tabella riassuntiva con ore maturate, pianificate, residue e di competenza anno precedente, filtrabile e stampabile in PDF con un solo clic.</p>
+      </div>
+      <div class="feature-card teal">
+        <h3>Inviti Email Integrati</h3>
+        <p>Dalla dashboard Admin puoi aggiungere nuovi collaboratori, configurare il Santo Patrono e inviare l'email di benvenuto con il link diretto al portale.</p>
+      </div>
+      <div class="feature-card coral">
+        <h3>White-Label Aziendale</h3>
+        <p>Personalizza il portale con il nome e il logo della tua azienda: i tuoi dipendenti lavoreranno su un ambiente interamente brandizzato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SICUREZZA ZERO-KNOWLEDGE -->
+  <section id="sicurezza">
+    <div class="zk-box">
+      <div>
+        <h2>Architettura Zero-Knowledge: i tuoi dati restano solo tuoi</h2>
+        <p>
+          A differenza dei classici gestionali SaaS in cui i dati dei dipendenti vengono salvati su server esterni di terze parti, <strong>TeamOff Sync</strong> si installa direttamente all'interno del <strong>tuo Google Drive</strong>.
+        </p>
+        <ul class="zk-list">
+          <li><strong>Proprietà esclusiva del database:</strong> Anagrafiche, email e piani ferie risiedono in un Foglio Google di tua proprietà.</li>
+          <li><strong>Massima semplicità GDPR:</strong> Nessun trasferimento di dati personali verso database del fornitore software.</li>
+          <li><strong>Attivazione guidata in 60 secondi:</strong> Installazione automatica sul tuo account Google con un solo clic.</li>
+        </ul>
+      </div>
+      <div style="background: rgba(255,255,255,0.08); padding: 24px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 36px; font-weight: 800; color: var(--teal); margin-bottom: 8px;">100%</div>
+        <div style="font-weight: 700; font-size: 16px; margin-bottom: 8px;">Controllo Dati Cliente</div>
+        <p style="font-size: 13px; color: #cbd5e1; margin: 0;">
+          Puoi esportare, fare backup o revocare i permessi in qualsiasi momento direttamente dal tuo Google Drive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENZA / PREZZI -->
+  <section id="prezzi">
+    <div class="section-title">
+      <h2>Licenza Aziendale Semplice</h2>
+      <p>Attivazione immediata senza costi per singolo dipendente.</p>
+    </div>
+    <div class="pricing-card">
+      <span class="badge" style="margin-bottom: 8px;">Licenza Completa</span>
+      <h3 style="color: var(--navy); font-size: 22px;">TeamOff Sync Business</h3>
+      <div class="price-tag">Su Richiesta</div>
+      <div class="price-sub">Canone annuale fisso &bull; Dipendenti illimitati</div>
+      <ul class="pricing-list">
+        <li>Installazione dedicata sul tuo Google Drive</li>
+        <li>Dipendenti e Amministratori illimitati</li>
+        <li>Logo e nome azienda personalizzati</li>
+        <li>Calcolo automatico ore, festività e Santo Patrono</li>
+        <li>Supporto email per configurazione iniziale</li>
+      </ul>
+      <a href="#contatti" class="btn" style="width: 100%;">Richiedi Chiave di Licenza</a>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY (RICHIESTA DA GOOGLE OAUTH) -->
+  <section id="privacy">
+    <div class="section-title">
+      <h2>Norme sulla Privacy (Privacy Policy)</h2>
+      <p>Informativa sul trattamento dei dati e sull'utilizzo delle API Google di TeamOff Sync.</p>
+    </div>
+    <div class="legal-box">
+      <h3>1. Titolare e Principio Zero-Knowledge</h3>
+      <p>
+        <strong>TeamOff Sync</strong> è un'applicazione web per la pianificazione delle ferie aziendali progettata secondo il principio <em>Zero-Knowledge</em>. Tutti i dati operativi (nomi dei dipendenti, indirizzi email aziendali, orari di lavoro e giorni di ferie) sono archiviati esclusivamente all'interno del Foglio Google (Google Sheets) creato sul Google Drive dell'azienda cliente, che ne rimane l'unico Titolare e proprietario.
+      </p>
+
+      <h3>2. Utilizzo dei Servizi Google (Google OAuth &amp; Workspace API)</h3>
+      <p>
+        Durante la procedura di attivazione automatica ("Attivatore TeamOff Sync"), l'applicazione richiede all'utente amministratore l'autorizzazione temporanea tramite protocollo standard Google OAuth 2.0 esclusivamente per:
+      </p>
+      <ul style="margin: 8px 0 8px 20px;">
+        <li>Duplicare il modello del foglio di calcolo sul Google Drive dell'utente (<code>drive</code>);</li>
+        <li>Inizializzare le schede di configurazione e anagrafica nel nuovo foglio (<code>spreadsheets</code>);</li>
+        <li>Distribuire l'applicazione web privata all'interno dell'account Google dell'utente (<code>script.projects</code>, <code>script.deployments</code>);</li>
+        <li>Precompilare l'indirizzo email dell'amministratore in fase di installazione (<code>userinfo.email</code>).</li>
+      </ul>
+
+      <h3>3. Conservazione, Condivisione e Sicurezza dei Dati</h3>
+      <p>
+        Lo sviluppatore di TeamOff Sync <strong>non raccoglie, non memorizza su server esterni e non vende</strong> a terzi alcun dato personale o aziendale contenuto nei fogli Google dei clienti. Per la sola verifica tecnica della validità della chiave di licenza vengono elaborati esclusivamente l'identificativo tecnico del foglio e il codice di licenza assegnato. L'utente può revocare in qualsiasi momento le autorizzazioni concesse tramite la pagina <a href="https://myaccount.google.com/permissions" target="_blank" style="color: var(--teal);">Autorizzazioni Account Google</a>.
+      </p>
+
+      <h3>4. Contatti per la Privacy</h3>
+      <p>
+        Per qualsiasi richiesta di informazioni, assistenza tecnica o chiarimento relativo alla presente informativa sulla privacy, è possibile contattare il supporto all'indirizzo email: <strong>teamoffsync@gmail.com</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti" style="text-align: center; padding-top: 20px;">
+    <div class="legal-box" style="max-width: 640px; margin: 0 auto; border-top: 4px solid var(--teal);">
+      <h2 style="color: var(--navy); margin-bottom: 10px;">Vuoi attivare TeamOff Sync?</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Scrivici per ricevere subito la tua chiave di licenza e il link di installazione automatica sul tuo Google Drive.
+      </p>
+      <a href="mailto:teamoffsync@gmail.com?subject=Richiesta%20Licenza%20TeamOff%20Sync" class="btn">
+        Scrivici a teamoffsync@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="margin-bottom: 8px;">
+      <strong>TeamOff Sync</strong> &mdash; Gestionale Ferie Aziendale Zero-Knowledge
+    </p>
+    <div>
+      <a href="#">Home</a>
+      <a href="#funzionalita">Funzionalità</a>
+      <a href="#privacy">Norme sulla Privacy</a>
+      <a href="mailto:teamoffsync@gmail.com">Contatti</a>
+    </div>
+  </footer>
+
+</body>
+</html>
