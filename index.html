@@ -56,9 +56,22 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .brand-text { font-size: 22px; font-weight: 800; }
-    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     nav a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 14px; transition: color 0.15s; }
     nav a:hover { color: var(--teal); }
+
+    /* Language Selector */
+    .lang-select {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .lang-select:focus { outline: none; border-color: var(--teal); }
 
     /* Buttons */
     .btn {
@@ -311,22 +324,49 @@
       margin-left: 6px;
     }
 
-    /* Privacy-First Banner */
+    /* Privacy & Data Protection Box */
     .pf-box {
       background: var(--navy);
       color: #fff;
       border-radius: 16px;
       padding: 42px 38px;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 30px;
-      align-items: center;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: start;
     }
-    .pf-box h2 { font-size: 27px; margin-bottom: 14px; }
-    .pf-box p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 12px; }
-    .pf-list { list-style: none; margin-top: 14px; }
-    .pf-list li { margin-bottom: 9px; font-size: 14px; color: #e2e8f0; }
+    .pf-box h2 { font-size: 28px; margin-bottom: 8px; line-height: 1.2; }
+    .pf-lead { color: #5eead4; font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+    .pf-box p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 14px; }
+    .pf-subhead { font-size: 15px; font-weight: 800; color: #fff; margin: 16px 0 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .pf-list { list-style: none; display: grid; gap: 10px; }
+    .pf-list li { font-size: 14px; color: #e2e8f0; line-height: 1.5; }
     .pf-list li::before { content: "✓ "; color: var(--teal); font-weight: bold; margin-right: 6px; }
+    .pf-side-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 26px 24px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .pf-side-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .pf-side-card p {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .pf-side-card p:last-child { margin-bottom: 0; }
+    .pf-side-card a {
+      color: #5eead4;
+      font-weight: 700;
+      text-decoration: underline;
+    }
 
     /* Pricing 3 Columns */
     .pricing-grid {
@@ -391,18 +431,63 @@
     .comp-table th:first-child, .comp-table td:first-child { text-align: left; font-weight: 600; color: var(--navy); }
     .comp-table th { background: #f8fafc; color: var(--navy); font-weight: 800; }
 
-    /* Legal & Privacy */
+    /* Legal & Privacy Policy Card */
     .legal-box {
       background: var(--card);
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 4px 14px rgba(15,37,75,0.05);
+      border-radius: 14px;
+      padding: 36px 38px;
+      box-shadow: 0 8px 26px rgba(15,37,75,0.06);
       border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--navy);
       font-size: 14px;
       color: #334155;
     }
-    .legal-box h3 { color: var(--navy); margin: 18px 0 8px; font-size: 16px; }
-    .legal-box h3:first-child { margin-top: 0; }
+    .legal-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .legal-header-meta .legal-doc-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .legal-header-meta .legal-doc-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .legal-box h3 {
+      color: var(--navy);
+      margin: 24px 0 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .legal-box h3:first-of-type {
+      margin-top: 12px;
+      padding-top: 0;
+      border-top: none;
+    }
+    .legal-box h4 {
+      color: var(--navy-light);
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .legal-box p { margin-bottom: 10px; }
+    .legal-box ul { margin: 6px 0 12px 22px; display: grid; gap: 5px; }
+    .legal-box a { color: var(--teal-dark); font-weight: 600; }
 
     /* Modal & Lightbox */
     .modal-overlay {
@@ -493,12 +578,13 @@
       .showcase-row.reverse .showcase-media, .showcase-row.reverse .showcase-text { order: initial; }
       .pricing-card.pro { transform: none; }
       .hero h1 { font-size: 30px; }
+      .legal-box { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="promo-bar">
+  <div class="promo-bar" data-i18n-html="promoBar">
     OFFERTA LANCIO: Dipendenti illimitati senza canoni mensili per utente &bull; <span>Standard 29€/anno</span> &bull; <span>PRO 59€/anno</span>
   </div>
 
@@ -515,31 +601,37 @@
       <span class="brand-text"><span style="color:#0F254B">Team</span><span style="color:#F15A3E">Off</span> <span style="color:#00A88F">Sync</span></span>
     </a>
     <nav>
-      <a href="#anteprima">Come Funziona</a>
-      <a href="#funzionalita">Funzionalità</a>
-      <a href="#sicurezza">Dati &amp; Privacy</a>
-      <a href="#prezzi">Prezzi Lancio</a>
-      <a href="#privacy">Privacy Policy</a>
-      <button type="button" class="btn btn-sm" onclick="apriModalePiano('TRIAL')">Prova Demo Gratis</button>
+      <a href="#anteprima" data-i18n="navHow">Come Funziona</a>
+      <a href="#funzionalita" data-i18n="navFeatures">Funzionalità</a>
+      <a href="#sicurezza" data-i18n="navSecurity">Dati &amp; Privacy</a>
+      <a href="#prezzi" data-i18n="navPricing">Prezzi Lancio</a>
+      <a href="#privacy" data-i18n="navPrivacy">Privacy Policy</a>
+      <select id="langSelector" class="lang-select" aria-label="Language">
+        <option value="it">🇮🇹 IT</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="de">🇩🇪 DE</option>
+      </select>
+      <button type="button" class="btn btn-sm" onclick="apriModalePiano('TRIAL')" data-i18n="navDemoBtn">Prova Demo Gratis</button>
     </nav>
   </header>
 
   <!-- HERO -->
   <div class="hero">
     <div>
-      <span class="badge">Stop a Fogli Excel Rotti &amp; Canoni a Dipendente</span>
-      <h1>Organizza le ferie del tuo team in 5 minuti, <span>senza impazzire con Excel.</span></h1>
-      <p>
+      <span class="badge" data-i18n="heroBadge">Stop a Fogli Excel Rotti &amp; Canoni a Dipendente</span>
+      <h1 data-i18n-html="heroH1">Organizza le ferie del tuo team in 5 minuti, <span>senza impazzire con Excel.</span></h1>
+      <p data-i18n-html="heroDesc">
         <strong>TeamOff Sync</strong> è il portale web pronto all'uso che calcola automaticamente ore maturate, residui e turni a rotazione. I dati dei tuoi dipendenti restano sul <strong>tuo Google Drive</strong> e paghi un unico canone fisso annuale per tutta l'azienda.
       </p>
       <ul class="hero-bullets">
-        <li>Dipendenti e amministratori illimitati (zero costi per testa)</li>
-        <li>Calcolo automatico di full-time, part-time, festività e Santo Patrono</li>
-        <li>Demo gratuita 30 giorni con attivazione immediata via email</li>
+        <li data-i18n="heroBul1">Dipendenti e amministratori illimitati (zero costi per testa)</li>
+        <li data-i18n="heroBul2">Calcolo automatico di full-time, part-time, festività e Santo Patrono</li>
+        <li data-i18n="heroBul3">Demo gratuita 30 giorni con attivazione immediata via email</li>
       </ul>
       <div class="hero-actions">
-        <button type="button" class="btn btn-coral" onclick="apriModalePiano('TRIAL')">Attiva Demo Gratuita 30gg</button>
-        <a href="#anteprima" class="btn btn-outline">Guarda il Programma</a>
+        <button type="button" class="btn btn-coral" onclick="apriModalePiano('TRIAL')" data-i18n="heroCtaDemo">Attiva Demo Gratuita 30gg</button>
+        <a href="#anteprima" class="btn btn-outline" data-i18n="heroCtaWatch">Guarda il Programma</a>
       </div>
     </div>
 
@@ -568,10 +660,10 @@
           VACATION &amp; LEAVE MANAGEMENT
         </text>
       </svg>
-      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">
+      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;" data-i18n-html="heroCardSub">
         Accesso Dipendenti con codice OTP via email &bull; Nessuna password da ricordare &bull; Funziona da PC e Smartphone
       </p>
-      <div class="hero-price-callout">
+      <div class="hero-price-callout" data-i18n-html="heroCardPrice">
         Prezzo Lancio a partire da <strong>29€ / anno</strong><br>
         <span>(meno di 2,50€ al mese per tutta l'azienda)</span>
       </div>
@@ -581,26 +673,26 @@
   <!-- CONFRONTO: EXCEL VS TEAMOFF -->
   <section id="perche" style="padding-top: 10px;">
     <div class="section-title">
-      <h2>Perché abbandonare i fogli Excel condivisi?</h2>
-      <p>Non ti serve un gestionale HR complesso da centinaia di euro l'anno per pianificare bene le ferie del tuo team.</p>
+      <h2 data-i18n="vsTitle">Perché abbandonare i fogli Excel condivisi?</h2>
+      <p data-i18n="vsSub">Non ti serve un gestionale HR complesso da centinaia di euro l'anno per pianificare bene le ferie del tuo team.</p>
     </div>
     <div class="vs-grid">
       <div class="vs-card bad">
-        <h3>Con il solito file Excel o foglio cartaceo</h3>
+        <h3 data-i18n="vsBadTitle">Con il solito file Excel o foglio cartaceo</h3>
         <ul>
-          <li>Formule cancellate per sbaglio o versioni duplicate del file</li>
-          <li>Ore residue calcolate a mano con errori su part-time e festività</li>
-          <li>Due persone chiave dello stesso reparto in ferie nella stessa settimana</li>
-          <li>Email e messaggi WhatsApp infiniti per sapere "quante ferie mi restano?"</li>
+          <li data-i18n="vsBad1">Formule cancellate per sbaglio o versioni duplicate del file</li>
+          <li data-i18n="vsBad2">Ore residue calcolate a mano con errori su part-time e festività</li>
+          <li data-i18n="vsBad3">Due persone chiave dello stesso reparto in ferie nella stessa settimana</li>
+          <li data-i18n="vsBad4">Email e messaggi WhatsApp infiniti per sapere "quante ferie mi restano?"</li>
         </ul>
       </div>
       <div class="vs-card good">
-        <h3>Con TeamOff Sync sul tuo Google Drive</h3>
+        <h3 data-i18n="vsGoodTitle">Con TeamOff Sync sul tuo Google Drive</h3>
         <ul>
-          <li>Ogni dipendente vede il proprio saldo aggiornato al minuto in tempo reale</li>
-          <li>Tabellone globale per l'Admin con allarme cromatico sulle criticità</li>
-          <li>Blocco automatico delle sovrapposizioni tra colleghi incompatibili (PRO)</li>
-          <li>Rotazione automatica delle ferie estive con spostamento a cascata (PRO)</li>
+          <li data-i18n="vsGood1">Ogni dipendente vede il proprio saldo aggiornato al minuto in tempo reale</li>
+          <li data-i18n="vsGood2">Tabellone globale per l'Admin con allarme cromatico sulle criticità</li>
+          <li data-i18n="vsGood3">Blocco automatico delle sovrapposizioni tra colleghi incompatibili (PRO)</li>
+          <li data-i18n="vsGood4">Rotazione automatica delle ferie estive con spostamento a cascata (PRO)</li>
         </ul>
       </div>
     </div>
@@ -609,32 +701,32 @@
   <!-- ANTEPRIMA INTERFACCIA CON SCREENSHOT REALI -->
   <section id="anteprima">
     <div class="section-title">
-      <h2>Guarda TeamOff Sync in azione</h2>
-      <p>Interfaccia pulita e intuitiva per i collaboratori, controllo totale per chi amministra. Clicca su ogni schermata per ingrandirla.</p>
+      <h2 data-i18n="showTitle">Guarda TeamOff Sync in azione</h2>
+      <p data-i18n="showSub">Interfaccia pulita e intuitiva per i collaboratori, controllo totale per chi amministra. Clicca su ogni schermata per ingrandirla.</p>
     </div>
 
     <div class="showcase-list">
       <!-- SCREENSHOT 1: CALENDARIO DIPENDENTE -->
       <div class="showcase-row">
         <div class="showcase-media">
-          <div class="browser-frame" onclick="apriLightbox('screen-calendario-dipendente.png', 'Vista Dipendente: selezione ferie sul calendario annuale e contatori ore in tempo reale')">
+          <div class="browser-frame" onclick="apriLightbox('screen-calendario-dipendente.png', t('lbCap1'))">
             <div class="browser-dots">
               <span class="d-red"></span><span class="d-yel"></span><span class="d-grn"></span>
-              <span class="zoom-hint">🔍 Clicca per ingrandire</span>
+              <span class="zoom-hint" data-i18n="zoomHint">🔍 Clicca per ingrandire</span>
             </div>
             <img src="screen-calendario-dipendente.png" alt="Calendario inserimento ferie dipendente TeamOff Sync">
           </div>
         </div>
         <div class="showcase-text">
-          <span class="badge badge-teal" style="margin-bottom: 10px;">1. Esperienza Dipendente</span>
-          <h3>Un clic per inserire le ferie, zero dubbi sul saldo residuo</h3>
-          <p>
+          <span class="badge badge-teal" style="margin-bottom: 10px;" data-i18n="show1Badge">1. Esperienza Dipendente</span>
+          <h3 data-i18n="show1Title">Un clic per inserire le ferie, zero dubbi sul saldo residuo</h3>
+          <p data-i18n="show1Desc">
             Ogni collaboratore entra con il proprio indirizzo email e un codice OTP istantaneo, senza app da installare. Basta cliccare sui giorni lavorativi del calendario per pianificare le assenze.
           </p>
           <ul class="showcase-points">
-            <li>Contatori live di <strong>Ore Maturate</strong>, <strong>Pianificate</strong> e <strong>Residue</strong> sempre in vista</li>
-            <li>Festività nazionali, Santo Patrono e riposi bloccati in automatico</li>
-            <li>Ferie dell'anno precedente evidenziate in arancio tenue senza intaccare il saldo corrente</li>
+            <li data-i18n-html="show1Pt1">Contatori live di <strong>Ore Maturate</strong>, <strong>Pianificate</strong> e <strong>Residue</strong> sempre in vista</li>
+            <li data-i18n="show1Pt2">Festività nazionali, Santo Patrono e riposi bloccati in automatico</li>
+            <li data-i18n="show1Pt3">Ferie dell'anno precedente evidenziate in arancio tenue senza intaccare il saldo corrente</li>
           </ul>
         </div>
       </div>
@@ -642,24 +734,24 @@
       <!-- SCREENSHOT 2: RIEPILOGO ORE PERSONALE -->
       <div class="showcase-row reverse">
         <div class="showcase-media">
-          <div class="browser-frame" onclick="apriLightbox('screen-riepilogo-ore.png', 'Vista Admin: Riepilogo Ore Personale con gestione Full-Time, Part-Time e residui anno precedente')">
+          <div class="browser-frame" onclick="apriLightbox('screen-riepilogo-ore.png', t('lbCap2'))">
             <div class="browser-dots">
               <span class="d-red"></span><span class="d-yel"></span><span class="d-grn"></span>
-              <span class="zoom-hint">🔍 Clicca per ingrandire</span>
+              <span class="zoom-hint" data-i18n="zoomHint">🔍 Clicca per ingrandire</span>
             </div>
             <img src="screen-riepilogo-ore.png" alt="Riepilogo Ore Personale TeamOff Sync">
           </div>
         </div>
         <div class="showcase-text">
-          <span class="badge badge-navy" style="margin-bottom: 10px;">2. Controllo Contabile &amp; Paghe</span>
-          <h3>Prospetto ore sempre allineato, anche con Part-Time e orari misti</h3>
-          <p>
+          <span class="badge badge-navy" style="margin-bottom: 10px;" data-i18n="show2Badge">2. Controllo Contabile &amp; Paghe</span>
+          <h3 data-i18n="show2Title">Prospetto ore sempre allineato, anche con Part-Time e orari misti</h3>
+          <p data-i18n="show2Desc">
             Dimentica i ricalcoli manuali tra chi lavora full-time a 40 ore e chi ha contratti part-time a 24 o 30 ore su giorni specifici della settimana.
           </p>
           <ul class="showcase-points">
-            <li>Calcolo proporzionato all'orario contrattuale di ogni singolo giorno (Lun–Dom)</li>
-            <li>Colonna dedicata alle ferie godute in conto anno precedente</li>
-            <li>Verifica immediata delle <strong>2 settimane consecutive</strong> e stampa PDF in un clic</li>
+            <li data-i18n="show2Pt1">Calcolo proporzionato all'orario contrattuale di ogni singolo giorno (Lun–Dom)</li>
+            <li data-i18n="show2Pt2">Colonna dedicata alle ferie godute in conto anno precedente</li>
+            <li data-i18n-html="show2Pt3">Verifica immediata delle <strong>2 settimane consecutive</strong> e stampa PDF in un clic</li>
           </ul>
         </div>
       </div>
@@ -667,24 +759,24 @@
       <!-- SCREENSHOT 3: TABELLONE ADMIN CRITICITÀ E INCOMPATIBILITÀ -->
       <div class="showcase-row">
         <div class="showcase-media">
-          <div class="browser-frame" onclick="apriLightbox('screen-tabellone-admin.png', 'Vista Admin Globale: segnalazione automatica criticità assenze e conflitti tra colleghi incompatibili')">
+          <div class="browser-frame" onclick="apriLightbox('screen-tabellone-admin.png', t('lbCap3'))">
             <div class="browser-dots">
               <span class="d-red"></span><span class="d-yel"></span><span class="d-grn"></span>
-              <span class="zoom-hint">🔍 Clicca per ingrandire</span>
+              <span class="zoom-hint" data-i18n="zoomHint">🔍 Clicca per ingrandire</span>
             </div>
             <img src="screen-tabellone-admin.png" alt="Tabellone Globale Admin con Criticità e Incompatibilità">
           </div>
         </div>
         <div class="showcase-text">
-          <span class="badge" style="margin-bottom: 10px;">3. Regia Admin &amp; Piano PRO</span>
-          <h3>Prevedi le criticità e blocca le sovrapposizioni prima che accadano</h3>
-          <p>
+          <span class="badge" style="margin-bottom: 10px;" data-i18n="show3Badge">3. Regia Admin &amp; Piano PRO</span>
+          <h3 data-i18n="show3Title">Prevedi le criticità e blocca le sovrapposizioni prima che accadano</h3>
+          <p data-i18n-html="show3Desc">
             Nel <strong>Piano Ferie Globale</strong> l'amministratore ha la visione d'insieme dell'intero team e può intervenire su qualsiasi giornata cliccando direttamente sulla casella.
           </p>
           <ul class="showcase-points">
-            <li><strong>Allarme Criticità (Rosso):</strong> scatta quando si supera la soglia minima di presenza (es. &ge; 3 assenti a Ferragosto)</li>
-            <li><strong>Gruppi Incompatibili (Viola — PRO):</strong> evidenzia subito se due figure chiave dello stesso reparto (es. Marco e Giulia) si assentano insieme</li>
-            <li>Filtro rapido per singolo dipendente per verificare i turni di ciascuno</li>
+            <li data-i18n-html="show3Pt1"><strong>Allarme Criticità (Rosso):</strong> scatta quando si supera la soglia minima di presenza (es. &ge; 3 assenti a Ferragosto)</li>
+            <li data-i18n-html="show3Pt2"><strong>Gruppi Incompatibili (Viola — PRO):</strong> evidenzia subito se due figure chiave dello stesso reparto (es. Marco e Giulia) si assentano insieme</li>
+            <li data-i18n="show3Pt3">Filtro rapido per singolo dipendente per verificare i turni di ciascuno</li>
           </ul>
         </div>
       </div>
@@ -694,56 +786,69 @@
   <!-- FUNZIONALITÀ -->
   <section id="funzionalita">
     <div class="section-title">
-      <h2>Tutto ciò che serve per il tuo Piano Ferie</h2>
-      <p>Operativo in pochi minuti: importi l'anagrafica, invii il link ai dipendenti e il sistema fa i conti al posto tuo.</p>
+      <h2 data-i18n="featTitle">Tutto ciò che serve per il tuo Piano Ferie</h2>
+      <p data-i18n="featSub">Operativo in pochi minuti: importi l'anagrafica, invii il link ai dipendenti e il sistema fa i conti al posto tuo.</p>
     </div>
     <div class="grid-3">
       <div class="feature-card teal">
-        <h3>Calcolo Automatico Ore &amp; Part-Time</h3>
-        <p>Gestisce settimane lavorative da 5, 6 o 7 giorni, orari personalizzati per singolo giorno, festività nazionali, Santo Patrono e riporto ferie anno precedente.</p>
+        <h3 data-i18n="feat1Title">Calcolo Automatico Ore &amp; Part-Time</h3>
+        <p data-i18n="feat1Desc">Gestisce settimane lavorative da 5, 6 o 7 giorni, orari personalizzati per singolo giorno, festività nazionali, Santo Patrono e riporto ferie anno precedente.</p>
       </div>
       <div class="feature-card">
-        <h3>Tabellone Globale &amp; Soglia Criticità</h3>
-        <p>Colpo d'occhio su tutto l'anno aziendale: scegli tu il numero massimo di assenze contemporanee prima che il calendario segnali criticità in rosso.</p>
+        <h3 data-i18n="feat2Title">Tabellone Globale &amp; Soglia Criticità</h3>
+        <p data-i18n="feat2Desc">Colpo d'occhio su tutto l'anno aziendale: scegli tu il numero massimo di assenze contemporanee prima che il calendario segnali criticità in rosso.</p>
       </div>
       <div class="feature-card coral">
-        <h3>Gruppi Incompatibili <span class="tag-pro">PRO</span></h3>
-        <p>Crea gruppi di colleghi che non devono assentarsi insieme (es. due responsabili o due addetti allo stesso macchinario): il tabellone evidenzia subito ogni conflitto.</p>
+        <h3 data-i18n-html="feat3Title">Gruppi Incompatibili <span class="tag-pro">PRO</span></h3>
+        <p data-i18n="feat3Desc">Crea gruppi di colleghi che non devono assentarsi insieme (es. due responsabili o due addetti allo stesso macchinario): il tabellone evidenzia subito ogni conflitto.</p>
       </div>
       <div class="feature-card coral">
-        <h3>Rotazione Automatica &amp; "Gioco del 15" <span class="tag-pro">PRO</span></h3>
-        <p>Genera in un clic i turni ferie a rotazione su 1 o 2 settimane consecutive e trascina i blocchi sulla timeline con slittamento automatico a cascata.</p>
+        <h3 data-i18n-html="feat4Title">Rotazione Automatica &amp; "Gioco del 15" <span class="tag-pro">PRO</span></h3>
+        <p data-i18n="feat4Desc">Genera in un clic i turni ferie a rotazione su 1 o 2 settimane consecutive e trascina i blocchi sulla timeline con slittamento automatico a cascata.</p>
       </div>
       <div class="feature-card">
-        <h3>Riepilogo Ore &amp; Stampa PDF</h3>
-        <p>Prospetto completo con ore maturate, pianificate, residue e anno precedente, pronto da filtrare, esportare o stampare in PDF.</p>
+        <h3 data-i18n="feat5Title">Riepilogo Ore &amp; Stampa PDF</h3>
+        <p data-i18n="feat5Desc">Prospetto completo con ore maturate, pianificate, residue e anno precedente, pronto da filtrare, esportare o stampare in PDF.</p>
       </div>
       <div class="feature-card teal">
-        <h3>Accesso OTP &amp; White-Label</h3>
-        <p>Personalizza il portale con il logo e il nome della tua azienda. I dipendenti entrano con codice OTP via email senza dover installare alcuna app.</p>
+        <h3 data-i18n="feat6Title">Accesso OTP &amp; White-Label</h3>
+        <p data-i18n="feat6Desc">Personalizza il portale con il logo e il nome della tua azienda. I dipendenti entrano con codice OTP via email senza dover installare alcuna app.</p>
       </div>
     </div>
   </section>
 
-  <!-- PRIVACY-FIRST ARCHITECTURE -->
+  <!-- PRIVACY E PROTEZIONE DEI DATI -->
   <section id="sicurezza">
     <div class="pf-box">
       <div>
-        <h2>Architettura Privacy-First: il database resta sul tuo Google Drive</h2>
-        <p>
-          A differenza dei classici gestionali SaaS che accentrano le anagrafiche e lo storico assenze di tutti i dipendenti su server esterni condivisi, <strong>TeamOff Sync</strong> installa il foglio operativo direttamente nel <strong>tuo Google Drive</strong>.
+        <h2 data-i18n="pfTitle">Privacy e protezione dei dati</h2>
+        <div class="pf-lead" data-i18n="pfLead">I dati dei tuoi dipendenti restano sotto il tuo controllo.</div>
+        <p data-i18n="pfDesc">
+          TeamOff Sync è progettato secondo principi di minimizzazione dei dati e privacy by design, con una netta separazione tra le informazioni aziendali e il motore remoto di elaborazione.
         </p>
+        <div class="pf-subhead" data-i18n="pfSubHead">Come proteggiamo le informazioni:</div>
         <ul class="pf-list">
-          <li><strong>Database in casa tua:</strong> Anagrafiche dei dipendenti, orari e giorni di ferie sono salvati esclusivamente nel Foglio Google di tua proprietà.</li>
-          <li><strong>Trattamento minimo lato fornitore:</strong> Per emettere e verificare la licenza trattiamo solo l'email dell'Admin Master (referente aziendale), l'ID tecnico del foglio e il codice di licenza.</li>
-          <li><strong>Controllo totale e portabilità:</strong> Puoi fare backup, esportare in Excel/PDF o revocare gli accessi in qualsiasi momento dal tuo account Google.</li>
+          <li data-i18n-html="pfLi1"><strong>Anagrafiche separate:</strong> i nominativi, gli indirizzi email e i dati identificativi dei dipendenti sono gestiti dal foglio Google del cliente e non vengono trasmessi al motore Vendor durante le normali operazioni di calcolo.</li>
+          <li data-i18n-html="pfLi2"><strong>Elaborazione senza identificativi individuali:</strong> il motore remoto riceve esclusivamente i valori e le informazioni tecniche necessarie per eseguire i calcoli richiesti.</li>
+          <li data-i18n-html="pfLi3"><strong>Nessuna correlazione tra dipendenti:</strong> le richieste di calcolo sono indipendenti e non utilizzano identificativi persistenti dei singoli lavoratori.</li>
+          <li data-i18n-html="pfLi4"><strong>Nessuna archiviazione dei dati di calcolo:</strong> i payload e i risultati individuali non vengono salvati in archivi o database del Vendor.</li>
+          <li data-i18n-html="pfLi5"><strong>Separazione delle funzioni:</strong> il sistema Vendor gestisce le licenze e le verifiche tecniche, senza accedere direttamente alle anagrafiche presenti nei fogli Google dei clienti.</li>
         </ul>
       </div>
-      <div style="background: rgba(255,255,255,0.08); padding: 26px; border-radius: 12px; text-align: center;">
-        <div style="font-size: 34px; font-weight: 800; color: var(--teal); margin-bottom: 6px;">Drive Proprietario</div>
-        <div style="font-weight: 700; font-size: 15px; margin-bottom: 10px;">Nessun Database Esterno Dipendenti</div>
-        <p style="font-size: 13px; color: #cbd5e1; margin: 0;">
-          I dati del tuo personale non transitano né vengono archiviati sui nostri server.
+
+      <div class="pf-side-card">
+        <h3 data-i18n="pfSideTitle">Trasparenza e responsabilità</h3>
+        <p data-i18n="pfSideP1">
+          Il cliente mantiene il controllo dei dati inseriti nel proprio ambiente Google. Le elaborazioni remote sono limitate alle funzionalità richieste dal software.
+        </p>
+        <p data-i18n="pfSideP2">
+          La configurazione tecnica è progettata per ridurre al minimo la quantità di informazioni accessibili al fornitore e limitare l'esposizione dei dati dei dipendenti.
+        </p>
+        <p data-i18n="pfSideP3">
+          La qualificazione dei ruoli privacy e degli eventuali obblighi previsti dal GDPR dipende dalle specifiche modalità di utilizzo del servizio e dai trattamenti effettivamente svolti.
+        </p>
+        <p data-i18n-html="pfSideLink">
+          Per maggiori informazioni consulta la nostra <a href="#privacy">Privacy Policy</a>.
         </p>
       </div>
     </div>
@@ -752,32 +857,32 @@
   <!-- PRICING -->
   <section id="prezzi">
     <div class="section-title">
-      <h2>Scegli il tuo piano — Offerta Lancio</h2>
-      <p>Canone fisso annuale per azienda. Nessun costo aggiuntivo se assumi nuovo personale.</p>
+      <h2 data-i18n="priceTitle">Scegli il tuo piano — Offerta Lancio</h2>
+      <p data-i18n="priceSub">Canone fisso annuale per azienda. Nessun costo aggiuntivo se assumi nuovo personale.</p>
     </div>
 
     <div class="pricing-grid">
       <!-- DEMO TRIAL -->
       <div class="pricing-card trial">
         <div>
-          <span class="badge badge-teal" style="margin-bottom: 10px;">Attivazione Immediata</span>
+          <span class="badge badge-teal" style="margin-bottom: 10px;" data-i18n="planTrialBadge">Attivazione Immediata</span>
           <div class="plan-name">DEMO Trial</div>
-          <div class="plan-desc">Testa il gestionale sul tuo Drive prima di decidere</div>
+          <div class="plan-desc" data-i18n="planTrialDesc">Testa il gestionale sul tuo Drive prima di decidere</div>
           <div class="price-row">
             <span class="price-tag">0€</span>
-            <span class="price-unit">/ 30 giorni</span>
+            <span class="price-unit" data-i18n="planTrialUnit">/ 30 giorni</span>
           </div>
-          <div class="price-sub">Nessuna carta di credito richiesta</div>
+          <div class="price-sub" data-i18n="planTrialSub">Nessuna carta di credito richiesta</div>
           <ul class="pricing-list">
-            <li>Copia immediata del file Master sul tuo Drive</li>
-            <li>Chiave di licenza inviata subito via email</li>
-            <li>Calendario ferie e calcolo automatico ore</li>
-            <li>Tabellone globale e soglia criticità</li>
-            <li class="no">Stampa / Esportazione PDF</li>
-            <li class="no">Gruppi Incompatibili e Rotazione Automatica</li>
+            <li data-i18n="planTrialLi1">Copia immediata del file Master sul tuo Drive</li>
+            <li data-i18n="planTrialLi2">Chiave di licenza inviata subito via email</li>
+            <li data-i18n="planTrialLi3">Calendario ferie e calcolo automatico ore</li>
+            <li data-i18n="planTrialLi4">Tabellone globale e soglia criticità</li>
+            <li class="no" data-i18n="planTrialLi5">Stampa / Esportazione PDF</li>
+            <li class="no" data-i18n="planTrialLi6">Gruppi Incompatibili e Rotazione Automatica</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-navy" style="width: 100%;" onclick="apriModalePiano('TRIAL')">
+        <button type="button" class="btn btn-navy" style="width: 100%;" onclick="apriModalePiano('TRIAL')" data-i18n="planTrialBtn">
           Avvia Demo Gratuita Subito
         </button>
       </div>
@@ -785,52 +890,52 @@
       <!-- STANDARD -->
       <div class="pricing-card">
         <div>
-          <span class="badge badge-teal" style="margin-bottom: 10px;">Prezzo Lancio</span>
+          <span class="badge badge-teal" style="margin-bottom: 10px;" data-i18n="planStdBadge">Prezzo Lancio</span>
           <div class="plan-name">STANDARD</div>
-          <div class="plan-desc">Ideale per piccoli team e studi professionali</div>
+          <div class="plan-desc" data-i18n="planStdDesc">Ideale per piccoli team e studi professionali</div>
           <div class="price-row">
             <span class="price-old">79€</span>
             <span class="price-tag">29€</span>
-            <span class="price-unit">/ anno</span>
+            <span class="price-unit" data-i18n="planYearUnit">/ anno</span>
           </div>
-          <div class="price-sub">Dipendenti e Admin illimitati</div>
+          <div class="price-sub" data-i18n="planUnlimitedSub">Dipendenti e Admin illimitati</div>
           <ul class="pricing-list">
-            <li>Licenza valida 12 mesi dall'attivazione</li>
-            <li>Dipendenti e Amministratori illimitati</li>
-            <li>Calcolo ore part-time, festività e Santo Patrono</li>
-            <li>Riepilogo Ore completo + <strong>Stampa PDF</strong></li>
-            <li>Logo e nome azienda personalizzati (White-Label)</li>
-            <li class="no">Gruppi Incompatibili (conflitti reparto)</li>
-            <li class="no">Rotazione Automatica + Timeline "Gioco del 15"</li>
+            <li data-i18n="planStdLi1">Licenza valida 12 mesi dall'attivazione</li>
+            <li data-i18n="planStdLi2">Dipendenti e Amministratori illimitati</li>
+            <li data-i18n="planStdLi3">Calcolo ore part-time, festività e Santo Patrono</li>
+            <li data-i18n-html="planStdLi4">Riepilogo Ore completo + <strong>Stampa PDF</strong></li>
+            <li data-i18n="planStdLi5">Logo e nome azienda personalizzati (White-Label)</li>
+            <li class="no" data-i18n="planStdLi6">Gruppi Incompatibili (conflitti reparto)</li>
+            <li class="no" data-i18n="planStdLi7">Rotazione Automatica + Timeline "Gioco del 15"</li>
           </ul>
         </div>
-        <button type="button" class="btn" style="width: 100%;" onclick="apriModalePiano('STANDARD')">
+        <button type="button" class="btn" style="width: 100%;" onclick="apriModalePiano('STANDARD')" data-i18n="planStdBtn">
           Richiedi Standard a 29€/anno
         </button>
       </div>
 
       <!-- PRO -->
       <div class="pricing-card pro">
-        <div class="ribbon-best">Più Scelto</div>
+        <div class="ribbon-best" data-i18n="planProRibbon">Più Scelto</div>
         <div>
-          <span class="badge" style="margin-bottom: 10px;">Prezzo Lancio &bull; Tutto Incluso</span>
+          <span class="badge" style="margin-bottom: 10px;" data-i18n="planProBadge">Prezzo Lancio &bull; Tutto Incluso</span>
           <div class="plan-name">PRO</div>
-          <div class="plan-desc">Per aziende, reparti e turni con regole avanzate</div>
+          <div class="plan-desc" data-i18n="planProDesc">Per aziende, reparti e turni con regole avanzate</div>
           <div class="price-row">
             <span class="price-old">129€</span>
             <span class="price-tag">59€</span>
-            <span class="price-unit">/ anno</span>
+            <span class="price-unit" data-i18n="planYearUnit">/ anno</span>
           </div>
-          <div class="price-sub">Dipendenti e Admin illimitati</div>
+          <div class="price-sub" data-i18n="planUnlimitedSub">Dipendenti e Admin illimitati</div>
           <ul class="pricing-list">
-            <li><strong>Tutte le funzioni del piano STANDARD</strong></li>
-            <li><strong>Gruppi Incompatibili Drag &amp; Drop:</strong> evita assenze simultanee di figure chiave</li>
-            <li><strong>Rotazione Automatica Ferie:</strong> pianifica turni su 1 o 2 settimane consecutive</li>
-            <li><strong>Timeline interattiva "Gioco del 15":</strong> sposta i blocchi con slittamento a cascata</li>
-            <li>Supporto prioritario via email</li>
+            <li data-i18n-html="planProLi1"><strong>Tutte le funzioni del piano STANDARD</strong></li>
+            <li data-i18n-html="planProLi2"><strong>Gruppi Incompatibili Drag &amp; Drop:</strong> evita assenze simultanee di figure chiave</li>
+            <li data-i18n-html="planProLi3"><strong>Rotazione Automatica Ferie:</strong> pianifica turni su 1 o 2 settimane consecutive</li>
+            <li data-i18n-html="planProLi4"><strong>Timeline interattiva "Gioco del 15":</strong> sposta i blocchi con slittamento a cascata</li>
+            <li data-i18n="planProLi5">Supporto prioritario via email</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-coral" style="width: 100%;" onclick="apriModalePiano('PRO')">
+        <button type="button" class="btn btn-coral" style="width: 100%;" onclick="apriModalePiano('PRO')" data-i18n="planProBtn">
           Richiedi PRO a 59€/anno
         </button>
       </div>
@@ -838,61 +943,61 @@
 
     <!-- TABELLA COMPARATIVA -->
     <div class="comp-wrap">
-      <h3 style="color: var(--navy); margin-bottom: 14px; font-size: 18px;">Confronto Rapido tra i Piani</h3>
+      <h3 style="color: var(--navy); margin-bottom: 14px; font-size: 18px;" data-i18n="compTitle">Confronto Rapido tra i Piani</h3>
       <table class="comp-table">
         <thead>
           <tr>
-            <th>Funzionalità</th>
-            <th>DEMO (30gg)</th>
-            <th>STANDARD (29€/anno)</th>
-            <th>PRO (59€/anno)</th>
+            <th data-i18n="compThFeat">Funzionalità</th>
+            <th data-i18n="compThDemo">DEMO (30gg)</th>
+            <th data-i18n="compThStd">STANDARD (29€/anno)</th>
+            <th data-i18n="compThPro">PRO (59€/anno)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Numero Dipendenti e Admin</td>
-            <td>Illimitati</td>
-            <td>Illimitati</td>
-            <td>Illimitati</td>
+            <td data-i18n="compRow1">Numero Dipendenti e Admin</td>
+            <td data-i18n="compUnlimited">Illimitati</td>
+            <td data-i18n="compUnlimited">Illimitati</td>
+            <td data-i18n="compUnlimited">Illimitati</td>
           </tr>
           <tr>
-            <td>Calcolo automatico ore, part-time, festività e Patrono</td>
-            <td>✓</td>
-            <td>✓</td>
-            <td>✓</td>
-          </tr>
-          <tr>
-            <td>Tabellone Globale con allarme cromatico criticità</td>
+            <td data-i18n="compRow2">Calcolo automatico ore, part-time, festività e Patrono</td>
             <td>✓</td>
             <td>✓</td>
             <td>✓</td>
           </tr>
           <tr>
-            <td>White-Label (Logo e Nome Azienda) e Inviti Email</td>
+            <td data-i18n="compRow3">Tabellone Globale con allarme cromatico criticità</td>
             <td>✓</td>
             <td>✓</td>
             <td>✓</td>
           </tr>
           <tr>
-            <td>Riepilogo Ore completo senza limiti &amp; Stampa PDF</td>
-            <td>Anteprima</td>
+            <td data-i18n="compRow4">White-Label (Logo e Nome Azienda) e Inviti Email</td>
+            <td>✓</td>
             <td>✓</td>
             <td>✓</td>
           </tr>
           <tr>
-            <td>Gruppi Incompatibili (blocco sovrapposizioni reparto)</td>
+            <td data-i18n="compRow5">Riepilogo Ore completo senza limiti &amp; Stampa PDF</td>
+            <td data-i18n="compPreview">Anteprima</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td data-i18n="compRow6">Gruppi Incompatibili (blocco sovrapposizioni reparto)</td>
             <td>—</td>
             <td>—</td>
             <td>✓</td>
           </tr>
           <tr>
-            <td>Pianificazione Automatica a Rotazione (1 o 2 settimane)</td>
+            <td data-i18n="compRow7">Pianificazione Automatica a Rotazione (1 o 2 settimane)</td>
             <td>—</td>
             <td>—</td>
             <td>✓</td>
           </tr>
           <tr>
-            <td>Timeline interattiva a cascata ("Gioco del 15")</td>
+            <td data-i18n="compRow8">Timeline interattiva a cascata ("Gioco del 15")</td>
             <td>—</td>
             <td>—</td>
             <td>✓</td>
@@ -902,65 +1007,244 @@
     </div>
   </section>
 
-  <!-- PRIVACY POLICY -->
+  <!-- SCHEDA PRIVACY POLICY -->
   <section id="privacy">
     <div class="section-title">
-      <h2>Norme sulla Privacy (Privacy Policy)</h2>
-      <p>Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR).</p>
+      <h2 data-i18n="privTitle">Informativa sul trattamento dei dati personali</h2>
+      <p data-i18n="privSub">Privacy Policy – TeamOff Sync ai sensi del Regolamento (UE) 2016/679 («GDPR»).</p>
     </div>
     <div class="legal-box">
-      <h3>1. Ruoli Privacy e Architettura del Servizio</h3>
-      <p>
-        <strong>TeamOff Sync</strong> è progettato per separare nettamente i dati operativi del personale aziendale dai dati amministrativi necessari all'erogazione della licenza:
+      <div class="legal-header-meta">
+        <span class="legal-doc-title" data-i18n="privDocTitle">Privacy Policy – TeamOff Sync</span>
+        <span class="legal-doc-date" data-i18n="privDocDate">Ultimo aggiornamento: 16 dicembre 2026</span>
+      </div>
+
+      <p data-i18n="privIntro1">
+        La presente informativa descrive le modalità con cui il fornitore di TeamOff Sync (di seguito, il «Vendor») raccoglie e tratta i dati personali degli utenti che visitano il sito, richiedono una versione di prova, acquistano una licenza o utilizzano il software.
       </p>
-      <ul style="margin: 8px 0 8px 20px;">
-        <li><strong>Dati dei Dipendenti (Titolare: Azienda Cliente):</strong> Anagrafiche dei collaboratori, indirizzi email interni, orari contrattuali e piani ferie risiedono esclusivamente all'interno del Foglio Google (Google Sheets) copiato e ospitato sul Google Drive dell'azienda cliente. Lo sviluppatore di TeamOff Sync non ha accesso a tale foglio né archivia tali dati su propri server.</li>
-        <li><strong>Dati del Referente / Admin Master (Titolare: TeamOff Sync):</strong> Per la generazione della licenza, l'invio del kit di attivazione, la gestione amministrativa/contabile e il supporto tecnico, TeamOff Sync raccoglie e conserva unicamente il nome dell'azienda, l'indirizzo email dell'Admin Master referente, l'identificativo tecnico del foglio associato (Sheet ID) e lo stato della chiave di licenza.</li>
+      <p data-i18n="privIntro2">
+        Il trattamento avviene nel rispetto del Regolamento UE 2016/679 («GDPR») e della normativa italiana applicabile.
+      </p>
+
+      <h3 data-i18n="privH1">1. Titolare del trattamento</h3>
+      <p data-i18n="privP1">Il titolare del trattamento dei dati personali raccolti attraverso il sito e per la gestione commerciale e amministrativa di TeamOff Sync è:</p>
+      <ul>
+        <li data-i18n-html="privLi1_1"><strong>Titolare:</strong> Alexander Colla</li>
+        <li data-i18n-html="privLi1_2"><strong>Codice fiscale:</strong> CLLLND80D05H620O</li>
+        <li data-i18n-html="privLi1_3"><strong>Sede o domicilio professionale:</strong> Via Vittorio Veneto 19 ì, Rovigo</li>
+        <li data-i18n-html="privLi1_4"><strong>Email di contatto:</strong> <a href="mailto:teamoffsync@gmail.com">teamoffsync@gmail.com</a></li>
+        <li data-i18n-html="privLi1_5"><strong>Sito web:</strong> <a href="https://teamoffsync.github.io/" target="_blank">https://teamoffsync.github.io/</a></li>
+      </ul>
+      <p data-i18n="privP1b">Per richieste relative alla protezione dei dati personali è possibile utilizzare l'indirizzo email sopra indicato.</p>
+
+      <h3 data-i18n="privH2">2. Tipologie di dati trattati</h3>
+      <p data-i18n="privP2">Il Vendor può trattare le seguenti categorie di dati.</p>
+      <h4 data-i18n="privH2_1">2.1 Dati raccolti attraverso il sito</h4>
+      <p data-i18n="privP2_1">Quando un utente richiede informazioni, una versione di prova o una licenza, possono essere raccolti:</p>
+      <ul>
+        <li data-i18n="privLi2_1a">nome e cognome del referente;</li>
+        <li data-i18n="privLi2_1b">denominazione dell'azienda;</li>
+        <li data-i18n="privLi2_1c">indirizzo email dell'amministratore o referente;</li>
+        <li data-i18n="privLi2_1d">informazioni e note inserite volontariamente nel modulo di contatto;</li>
+        <li data-i18n="privLi2_1e">eventuali comunicazioni intercorse via email.</li>
       </ul>
 
-      <h3>2. Utilizzo dei Servizi Google (Google Workspace &amp; Apps Script)</h3>
-      <p>
-        Il software viene eseguito nell'ambiente Google Workspace dell'utente tramite Google Apps Script. L'autenticazione dei dipendenti tramite codice OTP avviene direttamente all'interno dell'istanza privata del cliente utilizzando il servizio email dell'account proprietario del foglio. Per la verifica della validità della licenza e l'esecuzione dei motori di calcolo autorizzati, l'istanza comunica esclusivamente l'identificativo del foglio, la chiave di licenza e i parametri numerici anonimi necessari al calcolo.
-      </p>
+      <h4 data-i18n="privH2_2">2.2 Dati relativi alle licenze</h4>
+      <p data-i18n="privP2_2a">Per gestire l'attivazione e il funzionamento delle licenze TeamOff Sync possono essere trattati:</p>
+      <ul>
+        <li data-i18n="privLi2_2a">codice cliente;</li>
+        <li data-i18n="privLi2_2b">chiave di licenza;</li>
+        <li data-i18n="privLi2_2c">piano associato alla licenza;</li>
+        <li data-i18n="privLi2_2d">data di attivazione e scadenza;</li>
+        <li data-i18n="privLi2_2e">stato della licenza;</li>
+        <li data-i18n="privLi2_2f">identificativo tecnico del foglio Google associato all'installazione;</li>
+        <li data-i18n="privLi2_2g">data dell'ultimo controllo tecnico;</li>
+        <li data-i18n="privLi2_2h">contatore delle richieste di verifica o utilizzo;</li>
+        <li data-i18n="privLi2_2i">eventuali annotazioni tecniche necessarie alla gestione del servizio.</li>
+      </ul>
+      <p data-i18n="privP2_2b">Queste informazioni sono utilizzate per identificare l'installazione, verificare la validità della licenza e gestire il rapporto con il cliente.</p>
 
-      <h3>3. Conservazione, Sicurezza e Diritti dell'Interessato</h3>
-      <p>
-        I dati di licenza dell'Admin Master sono conservati per la durata del rapporto contrattuale/prova e per gli eventuali obblighi di legge fiscali e contabili, e non vengono ceduti o venduti a terzi per finalità di marketing. L'utente può revocare in qualsiasi momento le autorizzazioni concesse all'applicazione tramite la pagina <a href="https://myaccount.google.com/permissions" target="_blank" style="color: var(--teal);">Autorizzazioni Account Google</a> o richiedere la cancellazione dei propri dati di licenza.
-      </p>
+      <h4 data-i18n="privH2_3">2.3 Dati tecnici di navigazione</h4>
+      <p data-i18n="privP2_3a">Durante la navigazione sul sito possono essere acquisiti dati tecnici necessari al funzionamento e alla sicurezza dei sistemi, come indirizzi IP, informazioni sul browser, data e ora delle richieste e dati relativi alla connessione.</p>
+      <p data-i18n="privP2_3b">L'effettiva raccolta di tali informazioni dipende dai servizi di hosting, sicurezza e monitoraggio utilizzati dal sito.</p>
 
-      <h3>4. Contatti del Titolare</h3>
-      <p>
-        Per esercitare i diritti previsti dagli artt. 15–22 del GDPR, richiedere informazioni o assistenza tecnica, scrivere a: <strong>teamoffsync@gmail.com</strong>.
-      </p>
+      <h3 data-i18n="privH3">3. Finalità e basi giuridiche del trattamento</h3>
+      <p data-i18n="privP3">I dati vengono trattati per le seguenti finalità:</p>
+
+      <h4 data-i18n="privH3_A">A. Gestione delle richieste e dei contatti</h4>
+      <ul>
+        <li data-i18n="privLi3_A1">rispondere alle richieste di informazioni;</li>
+        <li data-i18n="privLi3_A2">gestire le richieste di prova gratuita;</li>
+        <li data-i18n="privLi3_A3">fornire chiarimenti sulle funzionalità del software.</li>
+      </ul>
+      <p data-i18n-html="privP3_A"><strong>Base giuridica:</strong> esecuzione di misure precontrattuali richieste dall'interessato (art. 6, par. 1, lett. b, GDPR) oppure legittimo interesse del titolare a gestire le comunicazioni ricevute (art. 6, par. 1, lett. f), secondo il caso concreto.</p>
+
+      <h4 data-i18n="privH3_B">B. Gestione delle licenze e del rapporto commerciale</h4>
+      <ul>
+        <li data-i18n="privLi3_B1">attivare e verificare le licenze;</li>
+        <li data-i18n="privLi3_B2">gestire la durata e la scadenza dei periodi di utilizzo;</li>
+        <li data-i18n="privLi3_B3">verificare il corretto funzionamento del software;</li>
+        <li data-i18n="privLi3_B4">fornire assistenza tecnica;</li>
+        <li data-i18n="privLi3_B5">gestire eventuali rinnovi e comunicazioni amministrative.</li>
+      </ul>
+      <p data-i18n-html="privP3_B"><strong>Base giuridica:</strong> esecuzione del contratto o di misure precontrattuali (art. 6, par. 1, lett. b, GDPR).</p>
+
+      <h4 data-i18n="privH3_C">C. Adempimenti fiscali e amministrativi</h4>
+      <ul>
+        <li data-i18n="privLi3_C1">adempiere agli obblighi contabili, fiscali e amministrativi;</li>
+        <li data-i18n="privLi3_C2">conservare la documentazione richiesta dalla normativa applicabile.</li>
+      </ul>
+      <p data-i18n-html="privP3_C"><strong>Base giuridica:</strong> adempimento di obblighi legali (art. 6, par. 1, lett. c, GDPR).</p>
+
+      <h4 data-i18n="privH3_D">D. Sicurezza e prevenzione degli utilizzi non autorizzati</h4>
+      <ul>
+        <li data-i18n="privLi3_D1">verificare la validità delle licenze;</li>
+        <li data-i18n="privLi3_D2">prevenire utilizzi non autorizzati;</li>
+        <li data-i18n="privLi3_D3">garantire la sicurezza e l'integrità del servizio.</li>
+      </ul>
+      <p data-i18n-html="privP3_D"><strong>Base giuridica:</strong> legittimo interesse del titolare (art. 6, par. 1, lett. f, GDPR), previa valutazione del necessario bilanciamento con i diritti e le libertà degli interessati.</p>
+
+      <h4 data-i18n="privH3_E">E. Comunicazioni promozionali</h4>
+      <p data-i18n="privP3_E1">Eventuali comunicazioni promozionali non necessarie alla gestione del rapporto commerciale saranno effettuate soltanto nel rispetto delle condizioni previste dalla normativa applicabile.</p>
+      <p data-i18n="privP3_E2">Quando necessario, verrà richiesto uno specifico consenso, revocabile in qualsiasi momento.</p>
+
+      <h3 data-i18n="privH4">4. Architettura di TeamOff Sync e gestione dei dati dei dipendenti</h3>
+      <p data-i18n="privP4_1">TeamOff Sync utilizza un'architettura software composta da un ambiente client installato nell'ambiente Google del cliente e da un motore remoto di elaborazione gestito dal Vendor.</p>
+      <p data-i18n="privP4_2">L'architettura è stata progettata secondo principi di minimizzazione dei dati e privacy by design.</p>
+
+      <h4 data-i18n="privH4_1">4.1 Dati conservati nell'ambiente del cliente</h4>
+      <p data-i18n="privP4_1a">I dati identificativi dei dipendenti, quali nominativi e indirizzi email, vengono gestiti nell'ambiente Google del cliente attraverso il foglio di lavoro e gli script associati.</p>
+      <p data-i18n="privP4_1b">Il Vendor non accede direttamente alle anagrafiche presenti nei fogli Google dei clienti.</p>
+
+      <h4 data-i18n="privH4_2">4.2 Dati trasmessi al motore remoto</h4>
+      <p data-i18n="privP4_2a">Per eseguire le funzionalità richieste, il client trasmette al motore remoto esclusivamente le informazioni tecniche e i valori necessari all'elaborazione, come date, orari, minuti maturati, monte ore e parametri di calcolo.</p>
+      <p data-i18n="privP4_2b">Le normali richieste di calcolo non comprendono nominativi, indirizzi email o identificativi individuali dei dipendenti.</p>
+      <p data-i18n="privP4_2c">Il motore non dispone della tabella di corrispondenza tra i record trasmessi e i nominativi presenti nell'ambiente del cliente.</p>
+
+      <h4 data-i18n="privH4_3">4.3 Elaborazione e mancata conservazione dei payload</h4>
+      <p data-i18n="privP4_3a">Le richieste di calcolo vengono elaborate durante l'esecuzione della singola richiesta e i risultati vengono restituiti al client.</p>
+      <p data-i18n="privP4_3b">Secondo la configurazione tecnica del servizio:</p>
+      <ul>
+        <li data-i18n="privLi4_3a">i payload di calcolo non vengono salvati in fogli, database o archivi del Vendor;</li>
+        <li data-i18n="privLi4_3b">i risultati individuali non vengono conservati;</li>
+        <li data-i18n="privLi4_3c">non vengono mantenuti identificativi individuali persistenti;</li>
+        <li data-i18n="privLi4_3d">le richieste non vengono collegate tra loro attraverso identificativi dei singoli dipendenti.</li>
+      </ul>
+      <p data-i18n="privP4_3c">Il Vendor conserva separatamente le informazioni tecniche e amministrative necessarie alla gestione delle licenze, come descritto nella presente informativa.</p>
+
+      <h4 data-i18n="privH4_4">4.4 Autenticazione e invio degli inviti</h4>
+      <p data-i18n="privP4_4a">Le funzionalità di invio dei codici OTP e degli inviti ai dipendenti vengono eseguite attraverso gli script presenti nell'ambiente Google del cliente, utilizzando i servizi email disponibili nell'account del cliente.</p>
+      <p data-i18n="privP4_4b">Tali operazioni non vengono eseguite dal motore remoto Vendor.</p>
+
+      <h4 data-i18n="privH4_5">4.5 Ruoli privacy nell'utilizzo del software</h4>
+      <p data-i18n="privP4_5a">Il cliente utilizza TeamOff Sync nell'ambito della propria organizzazione e rimane responsabile della gestione dei dati personali dei propri dipendenti, delle relative finalità e delle informative da fornire agli interessati.</p>
+      <p data-i18n="privP4_5b">La qualificazione del Vendor rispetto alle operazioni di elaborazione remota deve essere valutata in relazione alle effettive modalità del servizio, alle istruzioni del cliente e alla natura dei dati trattati.</p>
+      <p data-i18n="privP4_5c">La mancata trasmissione di identificativi diretti e l'assenza di conservazione dei payload costituiscono misure di minimizzazione, ma non determinano automaticamente l'esclusione degli obblighi previsti dal GDPR.</p>
+
+      <h3 data-i18n="privH5">5. Natura del conferimento dei dati</h3>
+      <p data-i18n="privP5_1">Il conferimento dei dati richiesti per la gestione di una richiesta commerciale, di una prova gratuita o di una licenza è necessario per poter fornire le relative funzionalità.</p>
+      <p data-i18n="privP5_2">Il mancato conferimento delle informazioni indispensabili può impedire al Vendor di rispondere alla richiesta, attivare la licenza o fornire assistenza.</p>
+      <p data-i18n="privP5_3">Il conferimento di informazioni ulteriori e facoltative non è obbligatorio.</p>
+
+      <h3 data-i18n="privH6">6. Modalità di trattamento e misure di sicurezza</h3>
+      <p data-i18n="privP6_1">Il trattamento avviene mediante strumenti informatici e telematici, con modalità organizzative e tecniche finalizzate a proteggere i dati da accessi non autorizzati, perdita, alterazione o divulgazione.</p>
+      <p data-i18n="privP6_2">Il Vendor adotta, in relazione ai trattamenti effettivamente svolti, misure quali:</p>
+      <ul>
+        <li data-i18n="privLi6_1">separazione tra dati commerciali e dati utilizzati per i calcoli;</li>
+        <li data-i18n="privLi6_2">limitazione degli accessi alle informazioni amministrative;</li>
+        <li data-i18n="privLi6_3">gestione delle licenze attraverso chiavi dedicate;</li>
+        <li data-i18n="privLi6_4">minimizzazione delle informazioni trasmesse;</li>
+        <li data-i18n="privLi6_5">assenza di archiviazione dei payload di calcolo;</li>
+        <li data-i18n="privLi6_6">protezione degli ambienti e degli strumenti utilizzati per la gestione del servizio.</li>
+      </ul>
+      <p data-i18n="privP6_3">Le misure vengono periodicamente valutate e aggiornate in funzione delle caratteristiche del servizio e dei rischi individuati.</p>
+
+      <h3 data-i18n="privH7">7. Destinatari dei dati</h3>
+      <p data-i18n="privP7_1">I dati personali possono essere trattati da soggetti che forniscono servizi necessari al funzionamento del sito e del software, nei limiti delle rispettive attività.</p>
+      <p data-i18n="privP7_2">Tra questi possono rientrare:</p>
+      <ul>
+        <li data-i18n="privLi7_1">Google LLC e le società del relativo gruppo, per i servizi Google utilizzati, tra cui Google Apps Script, Google Sheets, Google Drive e i servizi email;</li>
+        <li data-i18n="privLi7_2">fornitori di hosting e infrastruttura del sito, se utilizzati;</li>
+        <li data-i18n="privLi7_3">consulenti fiscali, amministrativi e legali;</li>
+        <li data-i18n="privLi7_4">autorità pubbliche, nei casi previsti dalla legge.</li>
+      </ul>
+      <p data-i18n="privP7_3">I soggetti che trattano dati per conto del Vendor vengono individuati e disciplinati secondo i ruoli e gli obblighi applicabili.</p>
+      <p data-i18n="privP7_4">I dati personali non vengono venduti né ceduti a terzi per finalità commerciali autonome.</p>
+
+      <h3 data-i18n="privH8">8. Trasferimento dei dati fuori dallo Spazio Economico Europeo</h3>
+      <p data-i18n="privP8_1">L'utilizzo di servizi tecnologici di terze parti può comportare trattamenti o trasferimenti di dati verso Paesi situati al di fuori dello Spazio Economico Europeo.</p>
+      <p data-i18n="privP8_2">Quando tali trasferimenti si verificano, il Vendor verifica che siano effettuati nel rispetto delle condizioni previste dal GDPR, mediante una decisione di adeguatezza o, ove necessario, attraverso garanzie appropriate previste dagli articoli 44 e seguenti del Regolamento.</p>
+      <p data-i18n="privP8_3">Per informazioni sui trasferimenti effettuati dai singoli fornitori si rimanda anche alla documentazione privacy e contrattuale dei rispettivi servizi.</p>
+
+      <h3 data-i18n="privH9">9. Periodi di conservazione</h3>
+      <p data-i18n="privP9_1">I dati vengono conservati per il tempo necessario al raggiungimento delle finalità per cui sono stati raccolti. In particolare:</p>
+      <ul>
+        <li data-i18n-html="privLi9_1"><strong>Richieste di informazioni:</strong> per il tempo necessario a gestire la richiesta e le eventuali successive comunicazioni, salvo ulteriori necessità legittime.</li>
+        <li data-i18n-html="privLi9_2"><strong>Richieste di prova gratuita:</strong> per la durata della prova e per il periodo successivo strettamente necessario alla gestione della richiesta e degli eventuali rapporti commerciali.</li>
+        <li data-i18n-html="privLi9_3"><strong>Dati delle licenze:</strong> per la durata del rapporto contrattuale e successivamente per il tempo necessario alla gestione di eventuali contestazioni e agli adempimenti applicabili.</li>
+        <li data-i18n-html="privLi9_4"><strong>Documentazione fiscale e amministrativa:</strong> per i periodi previsti dalla normativa vigente.</li>
+        <li data-i18n-html="privLi9_5"><strong>Dati tecnici di sicurezza:</strong> per il periodo strettamente necessario alle finalità di sicurezza e funzionamento.</li>
+      </ul>
+      <p data-i18n="privP9_2">I payload e i risultati individuali delle elaborazioni remote non vengono conservati negli archivi del Vendor, secondo la configurazione tecnica descritta nella presente informativa.</p>
+
+      <h3 data-i18n="privH10">10. Cookie e tecnologie di tracciamento</h3>
+      <p data-i18n="privP10_1">Il sito può utilizzare cookie tecnici necessari alla navigazione e al corretto funzionamento delle proprie funzionalità.</p>
+      <p data-i18n="privP10_2">L'eventuale utilizzo di cookie analitici, di profilazione o di servizi di terze parti non strettamente necessari sarà disciplinato secondo la normativa applicabile.</p>
+      <p data-i18n="privP10_3">Quando richiesto, il relativo consenso verrà raccolto attraverso un apposito sistema di gestione delle preferenze.</p>
+      <p data-i18n="privP10_4">Per informazioni dettagliate sui cookie effettivamente utilizzati è possibile consultare l'eventuale Cookie Policy dedicata.</p>
+
+      <h3 data-i18n="privH11">11. Diritti degli interessati</h3>
+      <p data-i18n="privP11_1">Gli interessati possono esercitare, nei limiti e alle condizioni previste dal GDPR, i seguenti diritti:</p>
+      <ul>
+        <li data-i18n="privLi11_1">accesso ai propri dati personali;</li>
+        <li data-i18n="privLi11_2">rettifica dei dati inesatti;</li>
+        <li data-i18n="privLi11_3">cancellazione dei dati, quando ne ricorrono i presupposti;</li>
+        <li data-i18n="privLi11_4">limitazione del trattamento;</li>
+        <li data-i18n="privLi11_5">opposizione al trattamento, nei casi previsti;</li>
+        <li data-i18n="privLi11_6">portabilità dei dati, quando applicabile;</li>
+        <li data-i18n="privLi11_7">revoca del consenso precedentemente prestato, senza pregiudicare la liceità del trattamento precedente alla revoca.</li>
+      </ul>
+      <p data-i18n="privP11_2">Le richieste possono essere inviate all'indirizzo email indicato nella sezione 1.</p>
+      <p data-i18n-html="privP11_3">L'interessato ha inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).</p>
+
+      <h3 data-i18n="privH12">12. Trattamenti relativi ai dipendenti delle aziende clienti</h3>
+      <p data-i18n="privP12_1">Le aziende che utilizzano TeamOff Sync sono responsabili di verificare la liceità del trattamento dei dati dei propri dipendenti e di fornire loro le informazioni richieste dalla normativa.</p>
+      <p data-i18n="privP12_2">Il cliente deve inoltre verificare che l'utilizzo del software sia coerente con le proprie politiche aziendali, con le informative rivolte al personale e con le disposizioni applicabili in materia di lavoro e protezione dei dati.</p>
+      <p data-i18n="privP12_3">La presente informativa non sostituisce l'informativa privacy che ciascuna azienda deve predisporre per i propri dipendenti.</p>
+
+      <h3 data-i18n="privH13">13. Modifiche alla presente informativa</h3>
+      <p data-i18n="privP13_1">Il Vendor si riserva di aggiornare la presente Privacy Policy in caso di modifiche normative, tecniche o organizzative che incidano sulle modalità di trattamento dei dati personali.</p>
+      <p data-i18n="privP13_2">La versione aggiornata sarà pubblicata su questa pagina con indicazione della data dell'ultimo aggiornamento.</p>
+      <p data-i18n="privP13_3">Per ulteriori informazioni è possibile contattare il Vendor attraverso i recapiti indicati nella sezione 1.</p>
     </div>
   </section>
 
   <!-- CONTATTI -->
   <section id="contatti" style="text-align: center; padding-top: 10px;">
     <div class="legal-box" style="max-width: 680px; margin: 0 auto; border-top: 4px solid var(--teal);">
-      <h2 style="color: var(--navy); margin-bottom: 10px;">Hai dubbi prima di attivare?</h2>
-      <p style="color: var(--muted); margin-bottom: 20px;">
+      <h2 style="color: var(--navy); margin-bottom: 10px;" data-i18n="contactTitle">Hai dubbi prima di attivare?</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;" data-i18n-html="contactDesc">
         Puoi provare subito la <strong>Demo Gratuita per 30 giorni</strong> oppure scriverci per attivare direttamente il piano Standard (29€/anno) o PRO (59€/anno).
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <button type="button" class="btn btn-coral" onclick="apriModalePiano('TRIAL')">Avvia Demo Gratuita 30gg</button>
-        <a href="mailto:teamoffsync@gmail.com?subject=Informazioni%20TeamOff%20Sync" class="btn btn-navy">Scrivici a teamoffsync@gmail.com</a>
+        <button type="button" class="btn btn-coral" onclick="apriModalePiano('TRIAL')" data-i18n="heroCtaDemo">Avvia Demo Gratuita 30gg</button>
+        <a href="mailto:teamoffsync@gmail.com?subject=Informazioni%20TeamOff%20Sync" class="btn btn-navy" data-i18n="contactWriteBtn">Scrivici a teamoffsync@gmail.com</a>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p style="margin-bottom: 8px;">
+    <p style="margin-bottom: 8px;" data-i18n-html="footerBrand">
       <strong>TeamOff Sync</strong> &mdash; Gestionale Ferie Aziendale Privacy-First
     </p>
     <div>
-      <a href="#">Home</a>
-      <a href="#anteprima">Come Funziona</a>
-      <a href="#funzionalita">Funzionalità</a>
-      <a href="#prezzi">Prezzi</a>
-      <a href="#privacy">Norme sulla Privacy</a>
-      <a href="mailto:teamoffsync@gmail.com">Contatti</a>
+      <a href="#" data-i18n="footHome">Home</a>
+      <a href="#anteprima" data-i18n="navHow">Come Funziona</a>
+      <a href="#funzionalita" data-i18n="navFeatures">Funzionalità</a>
+      <a href="#prezzi" data-i18n="footPrices">Prezzi</a>
+      <a href="#privacy" data-i18n="navPrivacy">Privacy Policy</a>
+      <a href="mailto:teamoffsync@gmail.com" data-i18n="footContact">Contatti</a>
     </div>
   </footer>
 
@@ -983,33 +1267,33 @@
       </p>
 
       <div class="fg">
-        <label for="inpPianoSel">Piano Selezionato</label>
+        <label for="inpPianoSel" data-i18n="modLblPlan">Piano Selezionato</label>
         <select id="inpPianoSel" onchange="aggiornaTestiModale()">
-          <option value="TRIAL">DEMO Trial Gratuita (30 giorni — 0€)</option>
-          <option value="STANDARD">STANDARD (12 mesi — 29€/anno Prezzo Lancio)</option>
-          <option value="PRO">PRO (12 mesi — 59€/anno Prezzo Lancio)</option>
+          <option value="TRIAL" data-i18n="modOptTrial">DEMO Trial Gratuita (30 giorni — 0€)</option>
+          <option value="STANDARD" data-i18n="modOptStd">STANDARD (12 mesi — 29€/anno Prezzo Lancio)</option>
+          <option value="PRO" data-i18n="modOptPro">PRO (12 mesi — 59€/anno Prezzo Lancio)</option>
         </select>
       </div>
 
       <div class="fg">
-        <label for="inpAzienda">Nome Azienda / Studio *</label>
-        <input type="text" id="inpAzienda" placeholder="Es. Studio Rossi Srl" required>
+        <label for="inpAzienda" data-i18n="modLblCompany">Nome Azienda / Studio *</label>
+        <input type="text" id="inpAzienda" data-i18n-placeholder="modPhCompany" placeholder="Es. Studio Rossi Srl" required>
       </div>
 
       <div class="fg">
-        <label for="inpEmailAdmin">Email Aziendale Admin Master *</label>
-        <input type="email" id="inpEmailAdmin" placeholder="mario.rossi@azienda.it" required>
+        <label for="inpEmailAdmin" data-i18n="modLblEmail">Email Aziendale Admin Master *</label>
+        <input type="email" id="inpEmailAdmin" data-i18n-placeholder="modPhEmail" placeholder="mario.rossi@azienda.it" required>
       </div>
 
       <div class="fg" id="fgNoteAcquisto" style="display: none;">
-        <label for="inpNoteAcquisto">Note o Richieste (opzionale)</label>
-        <textarea id="inpNoteAcquisto" rows="2" placeholder="Es. Dati per fatturazione o numero indicativo dipendenti..."></textarea>
+        <label for="inpNoteAcquisto" data-i18n="modLblNotes">Note o Richieste (opzionale)</label>
+        <textarea id="inpNoteAcquisto" rows="2" data-i18n-placeholder="modPhNotes" placeholder="Es. Dati per fatturazione o numero indicativo dipendenti..."></textarea>
       </div>
 
       <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 14px;">
         <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
           <input type="checkbox" id="chkPrivacyModal" style="margin-top: 3px;">
-          <span>Ho letto e accetto l'<a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Informativa sulla Privacy</a> per l'attivazione e la gestione della licenza.</span>
+          <span data-i18n-html="modPrivacyCheck">Ho letto e accetto l'<a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Informativa sulla Privacy</a> per l'attivazione e la gestione della licenza.</span>
         </label>
       </div>
 
@@ -1029,160 +1313,1122 @@
       vendorEmail: "teamoffsync@gmail.com"
     };
 
-    const $ = (id) => document.getElementById(id);
+    const I18N = {
+      it: {
+        metaTitle: 'TeamOff Sync | Basta Excel per le Ferie Aziendali — Da 29€/anno',
+        metaDesc: 'Pianifica ferie, monte ore e turni a rotazione del tuo team senza Excel. Dipendenti illimitati, dati sul tuo Google Drive. Prova gratis 30 giorni.',
+        promoBar: 'OFFERTA LANCIO: Dipendenti illimitati senza canoni mensili per utente &bull; <span>Standard 29€/anno</span> &bull; <span>PRO 59€/anno</span>',
+        navHow: 'Come Funziona',
+        navFeatures: 'Funzionalità',
+        navSecurity: 'Dati & Privacy',
+        navPricing: 'Prezzi Lancio',
+        navPrivacy: 'Privacy Policy',
+        navDemoBtn: 'Prova Demo Gratis',
+        heroBadge: 'Stop a Fogli Excel Rotti & Canoni a Dipendente',
+        heroH1: 'Organizza le ferie del tuo team in 5 minuti, <span>senza impazzire con Excel.</span>',
+        heroDesc: '<strong>TeamOff Sync</strong> è il portale web pronto all\'uso che calcola automaticamente ore maturate, residui e turni a rotazione. I dati dei tuoi dipendenti restano sul <strong>tuo Google Drive</strong> e paghi un unico canone fisso annuale per tutta l\'azienda.',
+        heroBul1: 'Dipendenti e amministratori illimitati (zero costi per testa)',
+        heroBul2: 'Calcolo automatico di full-time, part-time, festività e Santo Patrono',
+        heroBul3: 'Demo gratuita 30 giorni con attivazione immediata via email',
+        heroCtaDemo: 'Attiva Demo Gratuita 30gg',
+        heroCtaWatch: 'Guarda il Programma',
+        heroCardSub: 'Accesso Dipendenti con codice OTP via email &bull; Nessuna password da ricordare &bull; Funziona da PC e Smartphone',
+        heroCardPrice: 'Prezzo Lancio a partire da <strong>29€ / anno</strong><br><span>(meno di 2,50€ al mese per tutta l\'azienda)</span>',
+        vsTitle: 'Perché abbandonare i fogli Excel condivisi?',
+        vsSub: 'Non ti serve un gestionale HR complesso da centinaia di euro l\'anno per pianificare bene le ferie del tuo team.',
+        vsBadTitle: 'Con il solito file Excel o foglio cartaceo',
+        vsBad1: 'Formule cancellate per sbaglio o versioni duplicate del file',
+        vsBad2: 'Ore residue calcolate a mano con errori su part-time e festività',
+        vsBad3: 'Due persone chiave dello stesso reparto in ferie nella stessa settimana',
+        vsBad4: 'Email e messaggi WhatsApp infiniti per sapere "quante ferie mi restano?"',
+        vsGoodTitle: 'Con TeamOff Sync sul tuo Google Drive',
+        vsGood1: 'Ogni dipendente vede il proprio saldo aggiornato al minuto in tempo reale',
+        vsGood2: 'Tabellone globale per l\'Admin con allarme cromatico sulle criticità',
+        vsGood3: 'Blocco automatico delle sovrapposizioni tra colleghi incompatibili (PRO)',
+        vsGood4: 'Rotazione automatica delle ferie estive con spostamento a cascata (PRO)',
+        showTitle: 'Guarda TeamOff Sync in azione',
+        showSub: 'Interfaccia pulita e intuitiva per i collaboratori, controllo totale per chi amministra. Clicca su ogni schermata per ingrandirla.',
+        zoomHint: '🔍 Clicca per ingrandire',
+        lbCap1: 'Vista Dipendente: selezione ferie sul calendario annuale e contatori ore in tempo reale',
+        lbCap2: 'Vista Admin: Riepilogo Ore Personale con gestione Full-Time, Part-Time e residui anno precedente',
+        lbCap3: 'Vista Admin Globale: segnalazione automatica criticità assenze e conflitti tra colleghi incompatibili',
+        show1Badge: '1. Esperienza Dipendente',
+        show1Title: 'Un clic per inserire le ferie, zero dubbi sul saldo residuo',
+        show1Desc: 'Ogni collaboratore entra con il proprio indirizzo email e un codice OTP istantaneo, senza app da installare. Basta cliccare sui giorni lavorativi del calendario per pianificare le assenze.',
+        show1Pt1: 'Contatori live di <strong>Ore Maturate</strong>, <strong>Pianificate</strong> e <strong>Residue</strong> sempre in vista',
+        show1Pt2: 'Festività nazionali, Santo Patrono e riposi bloccati in automatico',
+        show1Pt3: 'Ferie dell\'anno precedente evidenziate in arancio tenue senza intaccare il saldo corrente',
+        show2Badge: '2. Controllo Contabile & Paghe',
+        show2Title: 'Prospetto ore sempre allineato, anche con Part-Time e orari misti',
+        show2Desc: 'Dimentica i ricalcoli manuali tra chi lavora full-time a 40 ore e chi ha contratti part-time a 24 o 30 ore su giorni specifici della settimana.',
+        show2Pt1: 'Calcolo proporzionato all\'orario contrattuale di ogni singolo giorno (Lun–Dom)',
+        show2Pt2: 'Colonna dedicata alle ferie godute in conto anno precedente',
+        show2Pt3: 'Verifica immediata delle <strong>2 settimane consecutive</strong> e stampa PDF in un clic',
+        show3Badge: '3. Regia Admin & Piano PRO',
+        show3Title: 'Prevedi le criticità e blocca le sovrapposizioni prima che accadano',
+        show3Desc: 'Nel <strong>Piano Ferie Globale</strong> l\'amministratore ha la visione d\'insieme dell\'intero team e può intervenire su qualsiasi giornata cliccando direttamente sulla casella.',
+        show3Pt1: '<strong>Allarme Criticità (Rosso):</strong> scatta quando si supera la soglia minima di presenza (es. &ge; 3 assenti a Ferragosto)',
+        show3Pt2: '<strong>Gruppi Incompatibili (Viola — PRO):</strong> evidenzia subito se due figure chiave dello stesso reparto (es. Marco e Giulia) si assentano insieme',
+        show3Pt3: 'Filtro rapido per singolo dipendente per verificare i turni di ciascuno',
+        featTitle: 'Tutto ciò che serve per il tuo Piano Ferie',
+        featSub: 'Operativo in pochi minuti: importi l\'anagrafica, invii il link ai dipendenti e il sistema fa i conti al posto tuo.',
+        feat1Title: 'Calcolo Automatico Ore & Part-Time',
+        feat1Desc: 'Gestisce settimane lavorative da 5, 6 o 7 giorni, orari personalizzati per singolo giorno, festività nazionali, Santo Patrono e riporto ferie anno precedente.',
+        feat2Title: 'Tabellone Globale & Soglia Criticità',
+        feat2Desc: 'Colpo d\'occhio su tutto l\'anno aziendale: scegli tu il numero massimo di assenze contemporanee prima che il calendario segnali criticità in rosso.',
+        feat3Title: 'Gruppi Incompatibili <span class="tag-pro">PRO</span>',
+        feat3Desc: 'Crea gruppi di colleghi che non devono assentarsi insieme (es. due responsabili o due addetti allo stesso macchinario): il tabellone evidenzia subito ogni conflitto.',
+        feat4Title: 'Rotazione Automatica & "Gioco del 15" <span class="tag-pro">PRO</span>',
+        feat4Desc: 'Genera in un clic i turni ferie a rotazione su 1 o 2 settimane consecutive e trascina i blocchi sulla timeline con slittamento automatico a cascata.',
+        feat5Title: 'Riepilogo Ore & Stampa PDF',
+        feat5Desc: 'Prospetto completo con ore maturate, pianificate, residue e anno precedente, pronto da filtrare, esportare o stampare in PDF.',
+        feat6Title: 'Accesso OTP & White-Label',
+        feat6Desc: 'Personalizza il portale con il logo e il nome della tua azienda. I dipendenti entrano con codice OTP via email senza dover installare alcuna app.',
 
-    function apriLightbox(src, caption) {
-      $('lightboxImg').src = src;
-      $('lightboxCaption').textContent = caption || '';
-      $('lightboxModal').style.display = 'flex';
-    }
+        /* Sezione Privacy e Protezione dei Dati */
+        pfTitle: 'Privacy e protezione dei dati',
+        pfLead: 'I dati dei tuoi dipendenti restano sotto il tuo controllo.',
+        pfDesc: 'TeamOff Sync è progettato secondo principi di minimizzazione dei dati e privacy by design, con una netta separazione tra le informazioni aziendali e il motore remoto di elaborazione.',
+        pfSubHead: 'Come proteggiamo le informazioni:',
+        pfLi1: '<strong>Anagrafiche separate:</strong> i nominativi, gli indirizzi email e i dati identificativi dei dipendenti sono gestiti dal foglio Google del cliente e non vengono trasmessi al motore Vendor durante le normali operazioni di calcolo.',
+        pfLi2: '<strong>Elaborazione senza identificativi individuali:</strong> il motore remoto riceve esclusivamente i valori e le informazioni tecniche necessarie per eseguire i calcoli richiesti.',
+        pfLi3: '<strong>Nessuna correlazione tra dipendenti:</strong> le richieste di calcolo sono indipendenti e non utilizzano identificativi persistenti dei singoli lavoratori.',
+        pfLi4: '<strong>Nessuna archiviazione dei dati di calcolo:</strong> i payload e i risultati individuali non vengono salvati in archivi o database del Vendor.',
+        pfLi5: '<strong>Separazione delle funzioni:</strong> il sistema Vendor gestisce le licenze e le verifiche tecniche, senza accedere direttamente alle anagrafiche presenti nei fogli Google dei clienti.',
+        pfSideTitle: 'Trasparenza e responsabilità',
+        pfSideP1: 'Il cliente mantiene il controllo dei dati inseriti nel proprio ambiente Google. Le elaborazioni remote sono limitate alle funzionalità richieste dal software.',
+        pfSideP2: 'La configurazione tecnica è progettata per ridurre al minimo la quantità di informazioni accessibili al fornitore e limitare l\'esposizione dei dati dei dipendenti.',
+        pfSideP3: 'La qualificazione dei ruoli privacy e degli eventuali obblighi previsti dal GDPR dipende dalle specifiche modalità di utilizzo del servizio e dai trattamenti effettivamente svolti.',
+        pfSideLink: 'Per maggiori informazioni consulta la nostra <a href="#privacy">Privacy Policy</a>.',
 
-    function chiudiLightbox() {
-      $('lightboxModal').style.display = 'none';
-    }
+        /* Pricing */
+        priceTitle: 'Scegli il tuo piano — Offerta Lancio',
+        priceSub: 'Canone fisso annuale per azienda. Nessun costo aggiuntivo se assumi nuovo personale.',
+        planTrialBadge: 'Attivazione Immediata',
+        planTrialDesc: 'Testa il gestionale sul tuo Drive prima di decidere',
+        planTrialUnit: '/ 30 giorni',
+        planTrialSub: 'Nessuna carta di credito richiesta',
+        planTrialLi1: 'Copia immediata del file Master sul tuo Drive',
+        planTrialLi2: 'Chiave di licenza inviata subito via email',
+        planTrialLi3: 'Calendario ferie e calcolo automatico ore',
+        planTrialLi4: 'Tabellone globale e soglia criticità',
+        planTrialLi5: 'Stampa / Esportazione PDF',
+        planTrialLi6: 'Gruppi Incompatibili e Rotazione Automatica',
+        planTrialBtn: 'Avvia Demo Gratuita Subito',
+        planStdBadge: 'Prezzo Lancio',
+        planStdDesc: 'Ideale per piccoli team e studi professionali',
+        planYearUnit: '/ anno',
+        planUnlimitedSub: 'Dipendenti e Admin illimitati',
+        planStdLi1: 'Licenza valida 12 mesi dall\'attivazione',
+        planStdLi2: 'Dipendenti e Amministratori illimitati',
+        planStdLi3: 'Calcolo ore part-time, festività e Santo Patrono',
+        planStdLi4: 'Riepilogo Ore completo + <strong>Stampa PDF</strong>',
+        planStdLi5: 'Logo e nome azienda personalizzati (White-Label)',
+        planStdLi6: 'Gruppi Incompatibili (conflitti reparto)',
+        planStdLi7: 'Rotazione Automatica + Timeline "Gioco del 15"',
+        planStdBtn: 'Richiedi Standard a 29€/anno',
+        planProRibbon: 'Più Scelto',
+        planProBadge: 'Prezzo Lancio &bull; Tutto Incluso',
+        planProDesc: 'Per aziende, reparti e turni con regole avanzate',
+        planProLi1: '<strong>Tutte le funzioni del piano STANDARD</strong>',
+        planProLi2: '<strong>Gruppi Incompatibili Drag &amp; Drop:</strong> evita assenze simultanee di figure chiave',
+        planProLi3: '<strong>Rotazione Automatica Ferie:</strong> pianifica turni su 1 o 2 settimane consecutive',
+        planProLi4: '<strong>Timeline interattiva "Gioco del 15":</strong> sposta i blocchi con slittamento a cascata',
+        planProLi5: 'Supporto prioritario via email',
+        planProBtn: 'Richiedi PRO a 59€/anno',
+        compTitle: 'Confronto Rapido tra i Piani',
+        compThFeat: 'Funzionalità',
+        compThDemo: 'DEMO (30gg)',
+        compThStd: 'STANDARD (29€/anno)',
+        compThPro: 'PRO (59€/anno)',
+        compRow1: 'Numero Dipendenti e Admin',
+        compUnlimited: 'Illimitati',
+        compRow2: 'Calcolo automatico ore, part-time, festività e Patrono',
+        compRow3: 'Tabellone Globale con allarme cromatico criticità',
+        compRow4: 'White-Label (Logo e Nome Azienda) e Inviti Email',
+        compRow5: 'Riepilogo Ore completo senza limiti & Stampa PDF',
+        compPreview: 'Anteprima',
+        compRow6: 'Gruppi Incompatibili (blocco sovrapposizioni reparto)',
+        compRow7: 'Pianificazione Automatica a Rotazione (1 o 2 settimane)',
+        compRow8: 'Timeline interattiva a cascata ("Gioco del 15")',
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        chiudiLightbox();
-        chiudiModalePiano();
-      }
-    });
+        /* Scheda Privacy Policy Completa */
+        privTitle: 'Informativa sul trattamento dei dati personali',
+        privSub: 'Privacy Policy – TeamOff Sync ai sensi del Regolamento (UE) 2016/679 («GDPR»).',
+        privDocTitle: 'Privacy Policy – TeamOff Sync',
+        privDocDate: 'Ultimo aggiornamento: 16 dicembre 2026',
+        privIntro1: 'La presente informativa descrive le modalità con cui il fornitore di TeamOff Sync (di seguito, il «Vendor») raccoglie e tratta i dati personali degli utenti che visitano il sito, richiedono una versione di prova, acquistano una licenza o utilizzano il software.',
+        privIntro2: 'Il trattamento avviene nel rispetto del Regolamento UE 2016/679 («GDPR») e della normativa italiana applicabile.',
+        privH1: '1. Titolare del trattamento',
+        privP1: 'Il titolare del trattamento dei dati personali raccolti attraverso il sito e per la gestione commerciale e amministrativa di TeamOff Sync è:',
+        privLi1_1: '<strong>Titolare:</strong> Alexander Colla',
+        privLi1_2: '<strong>Codice fiscale:</strong> CLLLND80D05H620O',
+        privLi1_3: '<strong>Sede o domicilio professionale:</strong> Via Vittorio Veneto 19 ì, Rovigo',
+        privLi1_4: '<strong>Email di contatto:</strong> <a href="mailto:teamoffsync@gmail.com">teamoffsync@gmail.com</a>',
+        privLi1_5: '<strong>Sito web:</strong> <a href="https://teamoffsync.github.io/" target="_blank">https://teamoffsync.github.io/</a>',
+        privP1b: 'Per richieste relative alla protezione dei dati personali è possibile utilizzare l\'indirizzo email sopra indicato.',
+        privH2: '2. Tipologie di dati trattati',
+        privP2: 'Il Vendor può trattare le seguenti categorie di dati.',
+        privH2_1: '2.1 Dati raccolti attraverso il sito',
+        privP2_1: 'Quando un utente richiede informazioni, una versione di prova o una licenza, possono essere raccolti:',
+        privLi2_1a: 'nome e cognome del referente;',
+        privLi2_1b: 'denominazione dell\'azienda;',
+        privLi2_1c: 'indirizzo email dell\'amministratore o referente;',
+        privLi2_1d: 'informazioni e note inserite volontariamente nel modulo di contatto;',
+        privLi2_1e: 'eventuali comunicazioni intercorse via email.',
+        privH2_2: '2.2 Dati relativi alle licenze',
+        privP2_2a: 'Per gestire l\'attivazione e il funzionamento delle licenze TeamOff Sync possono essere trattati:',
+        privLi2_2a: 'codice cliente;',
+        privLi2_2b: 'chiave di licenza;',
+        privLi2_2c: 'piano associato alla licenza;',
+        privLi2_2d: 'data di attivazione e scadenza;',
+        privLi2_2e: 'stato della licenza;',
+        privLi2_2f: 'identificativo tecnico del foglio Google associato all\'installazione;',
+        privLi2_2g: 'data dell\'ultimo controllo tecnico;',
+        privLi2_2h: 'contatore delle richieste di verifica o utilizzo;',
+        privLi2_2i: 'eventuali annotazioni tecniche necessarie alla gestione del servizio.',
+        privP2_2b: 'Queste informazioni sono utilizzate per identificare l\'installazione, verificare la validità della licenza e gestire il rapporto con il cliente.',
+        privH2_3: '2.3 Dati tecnici di navigazione',
+        privP2_3a: 'Durante la navigazione sul sito possono essere acquisiti dati tecnici necessari al funzionamento e alla sicurezza dei sistemi, come indirizzi IP, informazioni sul browser, data e ora delle richieste e dati relativi alla connessione.',
+        privP2_3b: 'L\'effettiva raccolta di tali informazioni dipende dai servizi di hosting, sicurezza e monitoraggio utilizzati dal sito.',
+        privH3: '3. Finalità e basi giuridiche del trattamento',
+        privP3: 'I dati vengono trattati per le seguenti finalità:',
+        privH3_A: 'A. Gestione delle richieste e dei contatti',
+        privLi3_A1: 'rispondere alle richieste di informazioni;',
+        privLi3_A2: 'gestire le richieste di prova gratuita;',
+        privLi3_A3: 'fornire chiarimenti sulle funzionalità del software.',
+        privP3_A: '<strong>Base giuridica:</strong> esecuzione di misure precontrattuali richieste dall\'interessato (art. 6, par. 1, lett. b, GDPR) oppure legittimo interesse del titolare a gestire le comunicazioni ricevute (art. 6, par. 1, lett. f), secondo il caso concreto.',
+        privH3_B: 'B. Gestione delle licenze e del rapporto commerciale',
+        privLi3_B1: 'attivare e verificare le licenze;',
+        privLi3_B2: 'gestire la durata e la scadenza dei periodi di utilizzo;',
+        privLi3_B3: 'verificare il corretto funzionamento del software;',
+        privLi3_B4: 'fornire assistenza tecnica;',
+        privLi3_B5: 'gestire eventuali rinnovi e comunicazioni amministrative.',
+        privP3_B: '<strong>Base giuridica:</strong> esecuzione del contratto o di misure precontrattuali (art. 6, par. 1, lett. b, GDPR).',
+        privH3_C: 'C. Adempimenti fiscali e amministrativi',
+        privLi3_C1: 'adempiere agli obblighi contabili, fiscali e amministrativi;',
+        privLi3_C2: 'conservare la documentazione richiesta dalla normativa applicabile.',
+        privP3_C: '<strong>Base giuridica:</strong> adempimento di obblighi legali (art. 6, par. 1, lett. c, GDPR).',
+        privH3_D: 'D. Sicurezza e prevenzione degli utilizzi non autorizzati',
+        privLi3_D1: 'verificare la validità delle licenze;',
+        privLi3_D2: 'prevenire utilizzi non autorizzati;',
+        privLi3_D3: 'garantire la sicurezza e l\'integrità del servizio.',
+        privP3_D: '<strong>Base giuridica:</strong> legittimo interesse del titolare (art. 6, par. 1, lett. f, GDPR), previa valutazione del necessario bilanciamento con i diritti e le libertà degli interessati.',
+        privH3_E: 'E. Comunicazioni promozionali',
+        privP3_E1: 'Eventuali comunicazioni promozionali non necessarie alla gestione del rapporto commerciale saranno effettuate soltanto nel rispetto delle condizioni previste dalla normativa applicabile.',
+        privP3_E2: 'Quando necessario, verrà richiesto uno specifico consenso, revocabile in qualsiasi momento.',
+        privH4: '4. Architettura di TeamOff Sync e gestione dei dati dei dipendenti',
+        privP4_1: 'TeamOff Sync utilizza un\'architettura software composta da un ambiente client installato nell\'ambiente Google del cliente e da un motore remoto di elaborazione gestito dal Vendor.',
+        privP4_2: 'L\'architettura è stata progettata secondo principi di minimizzazione dei dati e privacy by design.',
+        privH4_1: '4.1 Dati conservati nell\'ambiente del cliente',
+        privP4_1a: 'I dati identificativi dei dipendenti, quali nominativi e indirizzi email, vengono gestiti nell\'ambiente Google del cliente attraverso il foglio di lavoro e gli script associati.',
+        privP4_1b: 'Il Vendor non accede direttamente alle anagrafiche presenti nei fogli Google dei clienti.',
+        privH4_2: '4.2 Dati trasmessi al motore remoto',
+        privP4_2a: 'Per eseguire le funzionalità richieste, il client trasmette al motore remoto esclusivamente le informazioni tecniche e i valori necessari all\'elaborazione, come date, orari, minuti maturati, monte ore e parametri di calcolo.',
+        privP4_2b: 'Le normali richieste di calcolo non comprendono nominativi, indirizzi email o identificativi individuali dei dipendenti.',
+        privP4_2c: 'Il motore non dispone della tabella di corrispondenza tra i record trasmessi e i nominativi presenti nell\'ambiente del cliente.',
+        privH4_3: '4.3 Elaborazione e mancata conservazione dei payload',
+        privP4_3a: 'Le richieste di calcolo vengono elaborate durante l\'esecuzione della singola richiesta e i risultati vengono restituiti al client.',
+        privP4_3b: 'Secondo la configurazione tecnica del servizio:',
+        privLi4_3a: 'i payload di calcolo non vengono salvati in fogli, database o archivi del Vendor;',
+        privLi4_3b: 'i risultati individuali non vengono conservati;',
+        privLi4_3c: 'non vengono mantenuti identificativi individuali persistenti;',
+        privLi4_3d: 'le richieste non vengono collegate tra loro attraverso identificativi dei singoli dipendenti.',
+        privP4_3c: 'Il Vendor conserva separatamente le informazioni tecniche e amministrative necessarie alla gestione delle licenze, come descritto nella presente informativa.',
+        privH4_4: '4.4 Autenticazione e invio degli inviti',
+        privP4_4a: 'Le funzionalità di invio dei codici OTP e degli inviti ai dipendenti vengono eseguite attraverso gli script presenti nell\'ambiente Google del cliente, utilizzando i servizi email disponibili nell\'account del cliente.',
+        privP4_4b: 'Tali operazioni non vengono eseguite dal motore remoto Vendor.',
+        privH4_5: '4.5 Ruoli privacy nell\'utilizzo del software',
+        privP4_5a: 'Il cliente utilizza TeamOff Sync nell\'ambito della propria organizzazione e rimane responsabile della gestione dei dati personali dei propri dipendenti, delle relative finalità e delle informative da fornire agli interessati.',
+        privP4_5b: 'La qualificazione del Vendor rispetto alle operazioni di elaborazione remota deve essere valutata in relazione alle effettive modalità del servizio, alle istruzioni del cliente e alla natura dei dati trattati.',
+        privP4_5c: 'La mancata trasmissione di identificativi diretti e l\'assenza di conservazione dei payload costituiscono misure di minimizzazione, ma non determinano automaticamente l\'esclusione degli obblighi previsti dal GDPR.',
+        privH5: '5. Natura del conferimento dei dati',
+        privP5_1: 'Il conferimento dei dati richiesti per la gestione di una richiesta commerciale, di una prova gratuita o di una licenza è necessario per poter fornire le relative funzionalità.',
+        privP5_2: 'Il mancato conferimento delle informazioni indispensabili può impedire al Vendor di rispondere alla richiesta, attivare la licenza o fornire assistenza.',
+        privP5_3: 'Il conferimento di informazioni ulteriori e facoltative non è obbligatorio.',
+        privH6: '6. Modalità di trattamento e misure di sicurezza',
+        privP6_1: 'Il trattamento avviene mediante strumenti informatici e telematici, con modalità organizzative e tecniche finalizzate a proteggere i dati da accessi non autorizzati, perdita, alterazione o divulgazione.',
+        privP6_2: 'Il Vendor adotta, in relazione ai trattamenti effettivamente svolti, misure quali:',
+        privLi6_1: 'separazione tra dati commerciali e dati utilizzati per i calcoli;',
+        privLi6_2: 'limitazione degli accessi alle informazioni amministrative;',
+        privLi6_3: 'gestione delle licenze attraverso chiavi dedicate;',
+        privLi6_4: 'minimizzazione delle informazioni trasmesse;',
+        privLi6_5: 'assenza di archiviazione dei payload di calcolo;',
+        privLi6_6: 'protezione degli ambienti e degli strumenti utilizzati per la gestione del servizio.',
+        privP6_3: 'Le misure vengono periodicamente valutate e aggiornate in funzione delle caratteristiche del servizio e dei rischi individuati.',
+        privH7: '7. Destinatari dei dati',
+        privP7_1: 'I dati personali possono essere trattati da soggetti che forniscono servizi necessari al funzionamento del sito e del software, nei limiti delle rispettive attività.',
+        privP7_2: 'Tra questi possono rientrare:',
+        privLi7_1: 'Google LLC e le società del relativo gruppo, per i servizi Google utilizzati, tra cui Google Apps Script, Google Sheets, Google Drive e i servizi email;',
+        privLi7_2: 'fornitori di hosting e infrastruttura del sito, se utilizzati;',
+        privLi7_3: 'consulenti fiscali, amministrativi e legali;',
+        privLi7_4: 'autorità pubbliche, nei casi previsti dalla legge.',
+        privP7_3: 'I soggetti che trattano dati per conto del Vendor vengono individuati e disciplinati secondo i ruoli e gli obblighi applicabili.',
+        privP7_4: 'I dati personali non vengono venduti né ceduti a terzi per finalità commerciali autonome.',
+        privH8: '8. Trasferimento dei dati fuori dallo Spazio Economico Europeo',
+        privP8_1: 'L\'utilizzo di servizi tecnologici di terze parti può comportare trattamenti o trasferimenti di dati verso Paesi situati al di fuori dello Spazio Economico Europeo.',
+        privP8_2: 'Quando tali trasferimenti si verificano, il Vendor verifica che siano effettuati nel rispetto delle condizioni previste dal GDPR, mediante una decisione di adeguatezza o, ove necessario, attraverso garanzie appropriate previste dagli articoli 44 e seguenti del Regolamento.',
+        privP8_3: 'Per informazioni sui trasferimenti effettuati dai singoli fornitori si rimanda anche alla documentazione privacy e contrattuale dei rispettivi servizi.',
+        privH9: '9. Periodi di conservazione',
+        privP9_1: 'I dati vengono conservati per il tempo necessario al raggiungimento delle finalità per cui sono stati raccolti. In particolare:',
+        privLi9_1: '<strong>Richieste di informazioni:</strong> per il tempo necessario a gestire la richiesta e le eventuali successive comunicazioni, salvo ulteriori necessità legittime.',
+        privLi9_2: '<strong>Richieste di prova gratuita:</strong> per la durata della prova e per il periodo successivo strettamente necessario alla gestione della richiesta e degli eventuali rapporti commerciali.',
+        privLi9_3: '<strong>Dati delle licenze:</strong> per la durata del rapporto contrattuale e successivamente per il tempo necessario alla gestione di eventuali contestazioni e agli adempimenti applicabili.',
+        privLi9_4: '<strong>Documentazione fiscale e amministrativa:</strong> per i periodi previsti dalla normativa vigente.',
+        privLi9_5: '<strong>Dati tecnici di sicurezza:</strong> per il periodo strettamente necessario alle finalità di sicurezza e funzionamento.',
+        privP9_2: 'I payload e i risultati individuali delle elaborazioni remote non vengono conservati negli archivi del Vendor, secondo la configurazione tecnica descritta nella presente informativa.',
+        privH10: '10. Cookie e tecnologie di tracciamento',
+        privP10_1: 'Il sito può utilizzare cookie tecnici necessari alla navigazione e al corretto funzionamento delle proprie funzionalità.',
+        privP10_2: 'L\'eventuale utilizzo di cookie analitici, di profilazione o di servizi di terze parti non strettamente necessari sarà disciplinato secondo la normativa applicabile.',
+        privP10_3: 'Quando richiesto, il relativo consenso verrà raccolto attraverso un apposito sistema di gestione delle preferenze.',
+        privP10_4: 'Per informazioni dettagliate sui cookie effettivamente utilizzati è possibile consultare l\'eventuale Cookie Policy dedicata.',
+        privH11: '11. Diritti degli interessati',
+        privP11_1: 'Gli interessati possono esercitare, nei limiti e alle condizioni previste dal GDPR, i seguenti diritti:',
+        privLi11_1: 'accesso ai propri dati personali;',
+        privLi11_2: 'rettifica dei dati inesatti;',
+        privLi11_3: 'cancellazione dei dati, quando ne ricorrono i presupposti;',
+        privLi11_4: 'limitazione del trattamento;',
+        privLi11_5: 'opposizione al trattamento, nei casi previsti;',
+        privLi11_6: 'portabilità dei dati, quando applicabile;',
+        privLi11_7: 'revoca del consenso precedentemente prestato, senza pregiudicare la liceità del trattamento precedente alla revoca.',
+        privP11_2: 'Le richieste possono essere inviate all\'indirizzo email indicato nella sezione 1.',
+        privP11_3: 'L\'interessato ha inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).',
+        privH12: '12. Trattamenti relativi ai dipendenti delle aziende clienti',
+        privP12_1: 'Le aziende che utilizzano TeamOff Sync sono responsabili di verificare la liceità del trattamento dei dati dei propri dipendenti e di fornire loro le informazioni richieste dalla normativa.',
+        privP12_2: 'Il cliente deve inoltre verificare che l\'utilizzo del software sia coerente con le proprie politiche aziendali, con le informative rivolte al personale e con le disposizioni applicabili in materia di lavoro e protezione dei dati.',
+        privP12_3: 'La presente informativa non sostituisce l\'informativa privacy che ciascuna azienda deve predisporre per i propri dipendenti.',
+        privH13: '13. Modifiche alla presente informativa',
+        privP13_1: 'Il Vendor si riserva di aggiornare la presente Privacy Policy in caso di modifiche normative, tecniche o organizzative che incidano sulle modalità di trattamento dei dati personali.',
+        privP13_2: 'La versione aggiornata sarà pubblicata su questa pagina con indicazione della data dell\'ultimo aggiornamento.',
+        privP13_3: 'Per ulteriori informazioni è possibile contattare il Vendor attraverso i recapiti indicati nella sezione 1.',
 
-    function apriModalePiano(piano) {
-      $('inpPianoSel').value = piano || 'TRIAL';
-      $('modalFeedback').style.display = 'none';
-      $('modalFeedback').className = 'modal-feedback';
-      aggiornaTestiModale();
-      $('planModal').style.display = 'flex';
-    }
+        /* Contatti & Modale */
+        contactTitle: 'Hai dubbi prima di attivare?',
+        contactDesc: 'Puoi provare subito la <strong>Demo Gratuita per 30 giorni</strong> oppure scriverci per attivare direttamente il piano Standard (29€/anno) o PRO (59€/anno).',
+        contactWriteBtn: 'Scrivici a teamoffsync@gmail.com',
+        footerBrand: '<strong>TeamOff Sync</strong> &mdash; Gestionale Ferie Aziendale Privacy-First',
+        footHome: 'Home',
+        footPrices: 'Prezzi',
+        footContact: 'Contatti',
+        modLblPlan: 'Piano Selezionato',
+        modOptTrial: 'DEMO Trial Gratuita (30 giorni — 0€)',
+        modOptStd: 'STANDARD (12 mesi — 29€/anno Prezzo Lancio)',
+        modOptPro: 'PRO (12 mesi — 59€/anno Prezzo Lancio)',
+        modLblCompany: 'Nome Azienda / Studio *',
+        modPhCompany: 'Es. Studio Rossi Srl',
+        modLblEmail: 'Email Aziendale Admin Master *',
+        modPhEmail: 'mario.rossi@azienda.it',
+        modLblNotes: 'Note o Richieste (opzionale)',
+        modPhNotes: 'Es. Dati per fatturazione o numero indicativo dipendenti...',
+        modPrivacyCheck: 'Ho letto e accetto l\'<a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Informativa sulla Privacy</a> per l\'attivazione e la gestione della licenza.',
+        modTrialTitle: 'Attiva DEMO Gratuita (30 Giorni)',
+        modTrialSub: 'Generazione immediata: riceverai subito via email la tua chiave Trial e la copia personale del foglio.',
+        modTrialBtn: 'Genera Demo Subito',
+        modStdTitle: 'Richiedi Piano STANDARD (29€/anno)',
+        modStdSub: 'Invia la richiesta: riceverai via email gli estremi di pagamento e, a saldo effettuato, la chiave di licenza e il link al tuo foglio.',
+        modStdBtn: 'Invia Richiesta Piano STANDARD (29€)',
+        modProTitle: 'Richiedi Piano PRO (59€/anno)',
+        modProSub: 'Invia la richiesta: riceverai via email gli estremi di pagamento e, a saldo effettuato, la chiave PRO e il link al tuo foglio.',
+        modProBtn: 'Invia Richiesta Piano PRO (59€)',
+        errCompany: 'Inserisci il nome della tua azienda o studio.',
+        errEmail: 'Inserisci un indirizzo email aziendale valido.',
+        errPrivacy: 'Seleziona la casella di accettazione dell\'Informativa sulla Privacy.',
+        btnCreating: 'Creazione chiave e foglio in corso...',
+        errActivation: 'Errore durante l\'attivazione: ',
+        errRetry: 'riprova tra poco.',
+        errServer: 'Impossibile contattare il server di attivazione. Scrivici a ',
+        okTrialHtml: '<strong>Demo attivata con successo!</strong><br>Codice Cliente: <strong>{code}</strong><br>Chiave Licenza: <code>{key}</code><br><br>Abbiamo inviato una email a <strong>{email}</strong> con i dati di attivazione.',
+        okOpenSheet: '<br><a href="{url}" target="_blank" style="color:#065f46;font-weight:bold;">Apri subito il tuo Foglio Master &rarr;</a>',
+        mailSubOrder: 'Richiesta Attivazione Piano {plan} - {company}',
+        mailBodyOrder: 'Ciao TeamOff Sync,\n\nvorrei attivare una licenza annuale:\n- Piano scelto: {plan} — {price}\n- Azienda: {company}\n- Email Admin Master: {email}\n{notesLine}\nAttendo gli estremi per effettuare il pagamento e ricevere successivamente la chiave di licenza e il link al foglio.\n\nGrazie.',
+        mailNotesPrefix: '- Note: ',
+        priceStrStd: '29€/anno (Offerta Lancio STANDARD)',
+        priceStrPro: '59€/anno (Offerta Lancio PRO)',
+        okOrderHtml: '<strong>Richiesta preparata per il piano {plan}!</strong><br>Se il tuo client di posta non si è aperto automaticamente, invia una email a <strong>{vendor}</strong> indicando:<br>&bull; Piano: <strong>{price}</strong><br>&bull; Azienda: <strong>{company}</strong><br>&bull; Email Admin: <strong>{email}</strong><br><br>Riceverai subito le istruzioni di pagamento e, a saldo avvenuto, la chiave e il link al tuo foglio.'
+      },
 
-    function chiudiModalePiano() {
-      $('planModal').style.display = 'none';
-    }
+      en: {
+        metaTitle: 'TeamOff Sync | Ditch Excel for Team Leave Management — From €29/year',
+        metaDesc: 'Plan team leave, working hours, and rotating shifts without Excel. Unlimited employees, data stored on your Google Drive. 30-day free trial.',
+        promoBar: 'LAUNCH OFFER: Unlimited employees with no per-user monthly fees &bull; <span>Standard €29/year</span> &bull; <span>PRO €59/year</span>',
+        navHow: 'How It Works',
+        navFeatures: 'Features',
+        navSecurity: 'Data & Privacy',
+        navPricing: 'Launch Pricing',
+        navPrivacy: 'Privacy Policy',
+        navDemoBtn: 'Try Free Demo',
+        heroBadge: 'Say Goodbye to Broken Excel Sheets & Per-Seat Fees',
+        heroH1: 'Organize your team\'s leave in 5 minutes, <span>without wrestling with Excel.</span>',
+        heroDesc: '<strong>TeamOff Sync</strong> is the ready-to-use web portal that automatically calculates accrued hours, remaining balances, and rotating shifts. Your employee data stays on <strong>your own Google Drive</strong> for one flat annual company fee.',
+        heroBul1: 'Unlimited employees and administrators (zero per-user fees)',
+        heroBul2: 'Automatic calculation of full-time, part-time, public holidays & local holidays',
+        heroBul3: '30-day free demo with instant email activation',
+        heroCtaDemo: 'Start 30-Day Free Demo',
+        heroCtaWatch: 'See It in Action',
+        heroCardSub: 'Employee login via email OTP code &bull; No passwords to remember &bull; Works on Desktop & Mobile',
+        heroCardPrice: 'Launch Price starting at <strong>€29 / year</strong><br><span>(less than €2.50/month for your entire company)</span>',
+        vsTitle: 'Why move away from shared Excel spreadsheets?',
+        vsSub: 'You don\'t need an expensive, bloated HR suite costing hundreds per year just to manage team leave properly.',
+        vsBadTitle: 'With the usual Excel file or paper sheet',
+        vsBad1: 'Formulas accidentally deleted or conflicting file duplicates',
+        vsBad2: 'Remaining hours calculated manually with part-time & holiday errors',
+        vsBad3: 'Two key staff members from the same department off on the same week',
+        vsBad4: 'Endless emails and WhatsApp messages asking "how many hours do I have left?"',
+        vsGoodTitle: 'With TeamOff Sync on your Google Drive',
+        vsGood1: 'Every employee sees their leave balance updated in real time',
+        vsGood2: 'Master Admin board with color-coded absence alerts',
+        vsGood3: 'Automatic conflict detection for incompatible colleagues (PRO)',
+        vsGood4: 'Automated summer shift rotation with cascading drag & drop (PRO)',
+        showTitle: 'See TeamOff Sync in action',
+        showSub: 'Clean and intuitive for employees, total control for administrators. Click any screenshot to zoom in.',
+        zoomHint: '🔍 Click to zoom',
+        lbCap1: 'Employee View: annual leave selection calendar and live hour counters',
+        lbCap2: 'Admin View: Staff Hours Summary with Full-Time, Part-Time and carry-over balances',
+        lbCap3: 'Global Admin Board: automatic absence threshold alerts and incompatible group conflict highlights',
+        show1Badge: '1. Employee Experience',
+        show1Title: 'One click to request leave, zero doubts about remaining hours',
+        show1Desc: 'Every team member signs in with their work email and an instant OTP code—no app to install. Simply click working days on the calendar to plan time off.',
+        show1Pt1: 'Live counters for <strong>Accrued</strong>, <strong>Planned</strong>, and <strong>Remaining Hours</strong> always visible',
+        show1Pt2: 'National holidays, local holidays, and weekly rest days locked automatically',
+        show1Pt3: 'Previous-year carry-over days highlighted in soft orange without deducting from the new balance',
+        show2Badge: '2. Payroll & Accounting Control',
+        show2Title: 'Always-accurate hours report, even with Part-Time & custom schedules',
+        show2Desc: 'Forget manual recalculations between 40-hour full-time staff and 24- or 30-hour part-time contracts on specific days of the week.',
+        show2Pt1: 'Pro-rata calculation based on each employee\'s daily contract hours (Mon–Sun)',
+        show2Pt2: 'Dedicated column for leave taken from previous-year carry-over',
+        show2Pt3: 'Instant check of <strong>2 consecutive weeks</strong> requirement and one-click PDF export',
+        show3Badge: '3. Admin Control & PRO Plan',
+        show3Title: 'Spot bottlenecks and prevent scheduling conflicts before they happen',
+        show3Desc: 'On the <strong>Team Leave Board</strong>, administrators get a bird\'s-eye view of the entire staff and can edit any day by clicking directly on the cell.',
+        show3Pt1: '<strong>Alert Threshold (Red):</strong> triggers when simultaneous absences exceed your limit (e.g. &ge; 3 absent in peak season)',
+        show3Pt2: '<strong>Incompatible Groups (Purple — PRO):</strong> highlights immediately if two key roles in the same team overlap',
+        show3Pt3: 'Quick single-employee filter to inspect individual schedules',
+        featTitle: 'Everything you need for your Leave Plan',
+        featSub: 'Up and running in minutes: import your staff list, send the invite link, and let the system do the math.',
+        feat1Title: 'Automatic Hours & Part-Time Engine',
+        feat1Desc: 'Supports 5-, 6-, or 7-day workweeks, custom daily schedules, national/local holidays, and previous-year carry-over.',
+        feat2Title: 'Global Board & Alert Threshold',
+        feat2Desc: 'Full-year company overview: set the maximum number of simultaneous absences before the calendar flags a red alert.',
+        feat3Title: 'Incompatible Groups <span class="tag-pro">PRO</span>',
+        feat3Desc: 'Group colleagues who cannot be absent at the same time (e.g., two managers or machine operators): the board flags any overlap immediately.',
+        feat4Title: 'Auto-Rotation & "15-Puzzle" Timeline <span class="tag-pro">PRO</span>',
+        feat4Desc: 'Generate 1- or 2-week rotating leave blocks in one click and drag blocks on the timeline with automatic cascading shifts.',
+        feat5Title: 'Hours Summary & PDF Printout',
+        feat5Desc: 'Complete balance sheet showing accrued, planned, remaining, and carry-over hours, ready to filter or print to PDF.',
+        feat6Title: 'OTP Login & White-Label',
+        feat6Desc: 'Brand the portal with your company logo and name. Staff sign in via email OTP code with zero software installation.',
 
-    function aggiornaTestiModale() {
-      const piano = $('inpPianoSel').value;
-      const btn = $('btnSubmitPiano');
-      if (piano === 'TRIAL') {
-        $('modalPlanTitle').textContent = 'Attiva DEMO Gratuita (30 Giorni)';
-        $('modalPlanSubtitle').textContent = 'Generazione immediata: riceverai subito via email la tua chiave Trial e la copia personale del foglio.';
-        $('fgNoteAcquisto').style.display = 'none';
-        btn.className = 'btn btn-navy';
-        btn.textContent = 'Genera Demo Subito';
-      } else if (piano === 'STANDARD') {
-        $('modalPlanTitle').textContent = 'Richiedi Piano STANDARD (29€/anno)';
-        $('modalPlanSubtitle').textContent = 'Invia la richiesta: riceverai via email gli estremi di pagamento e, a saldo effettuato, la chiave di licenza e il link al tuo foglio.';
-        $('fgNoteAcquisto').style.display = 'flex';
-        btn.className = 'btn';
-        btn.textContent = 'Invia Richiesta Piano STANDARD (29€)';
-      } else {
-        $('modalPlanTitle').textContent = 'Richiedi Piano PRO (59€/anno)';
-        $('modalPlanSubtitle').textContent = 'Invia la richiesta: riceverai via email gli estremi di pagamento e, a saldo effettuato, la chiave PRO e il link al tuo foglio.';
-        $('fgNoteAcquisto').style.display = 'flex';
-        btn.className = 'btn btn-coral';
-        btn.textContent = 'Invia Richiesta Piano PRO (59€)';
-      }
-    }
+        /* Privacy & Data Protection */
+        pfTitle: 'Privacy and data protection',
+        pfLead: 'Your employees\' data remains under your control.',
+        pfDesc: 'TeamOff Sync is designed according to principles of data minimization and privacy by design, with a clear separation between company information and the remote computation engine.',
+        pfSubHead: 'How we protect information:',
+        pfLi1: '<strong>Separate employee directories:</strong> employee names, email addresses, and identifying details are managed in the client\'s Google Sheet and are not transmitted to the Vendor engine during normal calculation operations.',
+        pfLi2: '<strong>Processing without individual identifiers:</strong> the remote engine receives solely the values and technical parameters needed to run the requested calculations.',
+        pfLi3: '<strong>No correlation across employees:</strong> calculation requests are independent and do not use persistent identifiers of individual workers.',
+        pfLi4: '<strong>No storage of calculation data:</strong> payloads and individual results are not saved in Vendor archives or databases.',
+        pfLi5: '<strong>Separation of functions:</strong> the Vendor system manages licenses and technical checks without directly accessing the employee records in clients\' Google Sheets.',
+        pfSideTitle: 'Transparency and accountability',
+        pfSideP1: 'The client retains control over the data entered in its own Google environment. Remote processing is strictly limited to the features requested by the software.',
+        pfSideP2: 'The technical configuration is designed to minimize the amount of information accessible to the provider and limit employee data exposure.',
+        pfSideP3: 'The qualification of privacy roles and any obligations under the GDPR depend on the specific ways the service is used and the processing actually carried out.',
+        pfSideLink: 'For further details, please read our <a href="#privacy">Privacy Policy</a>.',
 
-    function showFeedback(html, isOk) {
-      const fb = $('modalFeedback');
-      fb.innerHTML = html;
-      fb.className = 'modal-feedback ' + (isOk ? 'ok' : 'err');
-      fb.style.display = 'block';
-    }
+        /* Pricing */
+        priceTitle: 'Choose your plan — Launch Offer',
+        priceSub: 'Flat annual fee per company. No extra cost when you hire new staff.',
+        planTrialBadge: 'Instant Activation',
+        planTrialDesc: 'Test the system on your own Drive before deciding',
+        planTrialUnit: '/ 30 days',
+        planTrialSub: 'No credit card required',
+        planTrialLi1: 'Instant copy of the Master file onto your Drive',
+        planTrialLi2: 'License key delivered immediately via email',
+        planTrialLi3: 'Leave calendar and automatic hour calculation',
+        planTrialLi4: 'Global board and absence alert threshold',
+        planTrialLi5: 'PDF Printout / Export',
+        planTrialLi6: 'Incompatible Groups & Automatic Rotation',
+        planTrialBtn: 'Start Free Demo Now',
+        planStdBadge: 'Launch Price',
+        planStdDesc: 'Ideal for small teams and professional firms',
+        planYearUnit: '/ year',
+        planUnlimitedSub: 'Unlimited Employees & Admins',
+        planStdLi1: '12-month license from activation',
+        planStdLi2: 'Unlimited employees and administrators',
+        planStdLi3: 'Part-time, public holiday & local holiday math',
+        planStdLi4: 'Full Hours Summary + <strong>PDF Printout</strong>',
+        planStdLi5: 'Custom company logo & name (White-Label)',
+        planStdLi6: 'Incompatible Groups (department overlap block)',
+        planStdLi7: 'Auto-Rotation + "15-Puzzle" Cascade Timeline',
+        planStdBtn: 'Request Standard at €29/year',
+        planProRibbon: 'Most Popular',
+        planProBadge: 'Launch Price &bull; All-Inclusive',
+        planProDesc: 'For companies, departments & shift-based teams',
+        planProLi1: '<strong>All features of the STANDARD plan</strong>',
+        planProLi2: '<strong>Drag &amp; Drop Incompatible Groups:</strong> prevent simultaneous absences of key roles',
+        planProLi3: '<strong>Automatic Leave Rotation:</strong> schedule 1- or 2-consecutive-week shifts',
+        planProLi4: '<strong>Interactive "15-Puzzle" Timeline:</strong> drag blocks with automatic cascade shift',
+        planProLi5: 'Priority email support',
+        planProBtn: 'Request PRO at €59/year',
+        compTitle: 'Quick Plan Comparison',
+        compThFeat: 'Feature',
+        compThDemo: 'DEMO (30d)',
+        compThStd: 'STANDARD (€29/yr)',
+        compThPro: 'PRO (€59/yr)',
+        compRow1: 'Number of Employees & Admins',
+        compUnlimited: 'Unlimited',
+        compRow2: 'Automatic hours, part-time, public & local holiday calculation',
+        compRow3: 'Global Board with color-coded alert threshold',
+        compRow4: 'White-Label (Company Logo & Name) & Email Invites',
+        compRow5: 'Unlimited Hours Summary & PDF Printout',
+        compPreview: 'Preview',
+        compRow6: 'Incompatible Groups (prevent team overlaps)',
+        compRow7: 'Automatic Rotation Scheduling (1 or 2 weeks)',
+        compRow8: 'Interactive Cascading Timeline ("15-Puzzle")',
 
-    async function inviaRichiestaPiano() {
-      const piano = $('inpPianoSel').value;
-      const azienda = $('inpAzienda').value.trim();
-      const email = $('inpEmailAdmin').value.trim().toLowerCase();
-      const note = $('inpNoteAcquisto').value.trim();
+        /* Full Privacy Policy */
+        privTitle: 'Information on the Processing of Personal Data',
+        privSub: 'Privacy Policy – TeamOff Sync pursuant to Regulation (EU) 2016/679 ("GDPR").',
+        privDocTitle: 'Privacy Policy – TeamOff Sync',
+        privDocDate: 'Last updated: December 16, 2026',
+        privIntro1: 'This notice describes how the provider of TeamOff Sync (hereinafter, the "Vendor") collects and processes personal data of users who visit the website, request a trial version, purchase a license, or use the software.',
+        privIntro2: 'Processing is carried out in compliance with Regulation (EU) 2016/679 ("GDPR") and applicable Italian legislation.',
+        privH1: '1. Data Controller',
+        privP1: 'The Data Controller of personal data collected through the website and for the commercial and administrative management of TeamOff Sync is:',
+        privLi1_1: '<strong>Controller:</strong> Alexander Colla',
+        privLi1_2: '<strong>Tax Code:</strong> CLLLND80D05H620O',
+        privLi1_3: '<strong>Registered or professional address:</strong> Via Vittorio Veneto 19 ì, Rovigo, Italy',
+        privLi1_4: '<strong>Contact email:</strong> <a href="mailto:teamoffsync@gmail.com">teamoffsync@gmail.com</a>',
+        privLi1_5: '<strong>Website:</strong> <a href="https://teamoffsync.github.io/" target="_blank">https://teamoffsync.github.io/</a>',
+        privP1b: 'For requests regarding personal data protection, please use the email address indicated above.',
+        privH2: '2. Categories of Data Processed',
+        privP2: 'The Vendor may process the following categories of data.',
+        privH2_1: '2.1 Data collected through the website',
+        privP2_1: 'When a user requests information, a free trial, or a license, the following may be collected:',
+        privLi2_1a: 'first and last name of the contact person;',
+        privLi2_1b: 'company name;',
+        privLi2_1c: 'email address of the administrator or contact person;',
+        privLi2_1d: 'information and notes voluntarily entered in the contact form;',
+        privLi2_1e: 'any email correspondence exchanged.',
+        privH2_2: '2.2 License-related data',
+        privP2_2a: 'To manage the activation and operation of TeamOff Sync licenses, the following may be processed:',
+        privLi2_2a: 'client code;',
+        privLi2_2b: 'license key;',
+        privLi2_2c: 'plan associated with the license;',
+        privLi2_2d: 'activation and expiration dates;',
+        privLi2_2e: 'license status;',
+        privLi2_2f: 'technical identifier of the Google Sheet linked to the installation;',
+        privLi2_2g: 'date of last technical check;',
+        privLi2_2h: 'counter of verification or usage requests;',
+        privLi2_2i: 'any technical notes required to manage the service.',
+        privP2_2b: 'This information is used to identify the installation, verify license validity, and manage the customer relationship.',
+        privH2_3: '2.3 Technical browsing data',
+        privP2_3a: 'While browsing the website, technical data necessary for system operation and security—such as IP addresses, browser details, timestamps, and connection metadata—may be collected.',
+        privP2_3b: 'Actual collection depends on the hosting, security, and monitoring services used by the website.',
+        privH3: '3. Purposes and Legal Bases of Processing',
+        privP3: 'Data is processed for the following purposes:',
+        privH3_A: 'A. Handling requests and inquiries',
+        privLi3_A1: 'answering information requests;',
+        privLi3_A2: 'managing free trial requests;',
+        privLi3_A3: 'providing clarifications on software features.',
+        privP3_A: '<strong>Legal basis:</strong> performance of pre-contractual measures at the request of the data subject (Art. 6(1)(b) GDPR) or legitimate interest of the Controller in handling incoming communications (Art. 6(1)(f) GDPR), as applicable.',
+        privH3_B: 'B. License and commercial relationship management',
+        privLi3_B1: 'activating and verifying licenses;',
+        privLi3_B2: 'managing duration and expiration of usage periods;',
+        privLi3_B3: 'verifying proper software operation;',
+        privLi3_B4: 'providing technical support;',
+        privLi3_B5: 'handling renewals and administrative communications.',
+        privP3_B: '<strong>Legal basis:</strong> performance of a contract or pre-contractual measures (Art. 6(1)(b) GDPR).',
+        privH3_C: 'C. Tax and administrative compliance',
+        privLi3_C1: 'fulfilling accounting, tax, and administrative obligations;',
+        privLi3_C2: 'retaining documentation required by applicable law.',
+        privP3_C: '<strong>Legal basis:</strong> compliance with a legal obligation (Art. 6(1)(c) GDPR).',
+        privH3_D: 'D. Security and prevention of unauthorized use',
+        privLi3_D1: 'verifying license validity;',
+        privLi3_D2: 'preventing unauthorized use;',
+        privLi3_D3: 'ensuring service security and integrity.',
+        privP3_D: '<strong>Legal basis:</strong> legitimate interest of the Controller (Art. 6(1)(f) GDPR), subject to balancing against the rights and freedoms of data subjects.',
+        privH3_E: 'E. Promotional communications',
+        privP3_E1: 'Any promotional communications not strictly necessary to manage the commercial relationship will be sent only in compliance with applicable law.',
+        privP3_E2: 'Where required, specific consent will be requested and may be withdrawn at any time.',
+        privH4: '4. TeamOff Sync Architecture and Employee Data Management',
+        privP4_1: 'TeamOff Sync uses a software architecture consisting of a client environment installed within the customer\'s Google Workspace/Drive and a remote computation engine operated by the Vendor.',
+        privP4_2: 'The architecture has been designed according to principles of data minimization and privacy by design.',
+        privH4_1: '4.1 Data stored in the customer\'s environment',
+        privP4_1a: 'Employee identifying data, such as names and email addresses, are managed within the customer\'s Google environment through the spreadsheet and associated scripts.',
+        privP4_1b: 'The Vendor does not directly access the employee records stored in customers\' Google Sheets.',
+        privH4_2: '4.2 Data transmitted to the remote engine',
+        privP4_2a: 'To perform requested functions, the client transmits to the remote engine exclusively the technical information and values required for computation, such as dates, schedules, accrued minutes, hour balances, and calculation parameters.',
+        privP4_2b: 'Normal calculation requests do not include employee names, email addresses, or individual identifiers.',
+        privP4_2c: 'The engine does not possess the lookup table matching transmitted records to the names stored in the customer\'s environment.',
+        privH4_3: '4.3 Processing and non-retention of payloads',
+        privP4_3a: 'Calculation requests are processed during execution of the individual request and results are returned to the client.',
+        privP4_3b: 'Under the technical configuration of the service:',
+        privLi4_3a: 'calculation payloads are not saved in Vendor spreadsheets, databases, or archives;',
+        privLi4_3b: 'individual results are not retained;',
+        privLi4_3c: 'no persistent individual identifiers are maintained;',
+        privLi4_3d: 'requests are not linked together via individual employee identifiers.',
+        privP4_3c: 'The Vendor separately stores the technical and administrative information necessary for license management, as described in this notice.',
+        privH4_4: '4.4 Authentication and sending invitations',
+        privP4_4a: 'OTP code delivery and employee invitation functions are executed through scripts located in the customer\'s Google environment, using the email services available in the customer\'s account.',
+        privP4_4b: 'These operations are not performed by the Vendor\'s remote engine.',
+        privH4_5: '4.5 Privacy roles in using the software',
+        privP4_5a: 'The customer uses TeamOff Sync within its own organization and remains responsible for managing its employees\' personal data, determining purposes, and providing privacy notices to data subjects.',
+        privP4_5b: 'The qualification of the Vendor with respect to remote processing operations must be assessed in light of the actual service setup, customer instructions, and nature of the data processed.',
+        privP4_5c: 'The non-transmission of direct identifiers and non-retention of payloads constitute data minimization safeguards, but do not automatically exclude obligations under the GDPR.',
+        privH5: '5. Nature of Data Provision',
+        privP5_1: 'Providing the data required to handle a commercial inquiry, free trial, or license is necessary to deliver the corresponding features.',
+        privP5_2: 'Failure to provide indispensable information may prevent the Vendor from responding, activating the license, or providing support.',
+        privP5_3: 'Providing additional optional information is not mandatory.',
+        privH6: '6. Processing Methods and Security Measures',
+        privP6_1: 'Processing is carried out using IT and electronic tools with organizational and technical measures aimed at protecting data against unauthorized access, loss, alteration, or disclosure.',
+        privP6_2: 'In relation to the processing actually performed, the Vendor adopts measures such as:',
+        privLi6_1: 'separation between commercial data and computation data;',
+        privLi6_2: 'restricted access to administrative information;',
+        privLi6_3: 'license management via dedicated keys;',
+        privLi6_4: 'minimization of transmitted information;',
+        privLi6_5: 'non-storage of calculation payloads;',
+        privLi6_6: 'protection of environments and tools used to manage the service.',
+        privP6_3: 'These measures are periodically reviewed and updated according to service characteristics and identified risks.',
+        privH7: '7. Data Recipients',
+        privP7_1: 'Personal data may be processed by entities providing services necessary for the operation of the website and software, within the scope of their respective activities.',
+        privP7_2: 'These may include:',
+        privLi7_1: 'Google LLC and its group companies, for Google services used, including Google Apps Script, Google Sheets, Google Drive, and email services;',
+        privLi7_2: 'website hosting and infrastructure providers, where used;',
+        privLi7_3: 'tax, administrative, and legal advisors;',
+        privLi7_4: 'public authorities, where required by law.',
+        privP7_3: 'Entities processing data on behalf of the Vendor are appointed and governed in accordance with applicable roles and obligations.',
+        privP7_4: 'Personal data is never sold or disclosed to third parties for independent commercial purposes.',
+        privH8: '8. Data Transfers Outside the European Economic Area',
+        privP8_1: 'The use of third-party technology services may involve processing or transfers of data to countries outside the European Economic Area (EEA).',
+        privP8_2: 'Where such transfers occur, the Vendor verifies that they comply with GDPR requirements, through an adequacy decision or, where necessary, appropriate safeguards under Articles 44 et seq. of the Regulation.',
+        privP8_3: 'For details on transfers carried out by individual providers, please also refer to their respective privacy and contractual documentation.',
+        privH9: '9. Retention Periods',
+        privP9_1: 'Data is retained for the time necessary to achieve the purposes for which it was collected. Specifically:',
+        privLi9_1: '<strong>Information requests:</strong> for the time needed to handle the inquiry and follow-up communications, unless further legitimate needs apply.',
+        privLi9_2: '<strong>Free trial requests:</strong> for the duration of the trial and the subsequent period strictly needed to manage the request and potential commercial relationship.',
+        privLi9_3: '<strong>License data:</strong> for the duration of the contractual relationship and thereafter for the time required to handle any disputes and applicable obligations.',
+        privLi9_4: '<strong>Tax and administrative documentation:</strong> for the periods mandated by applicable law.',
+        privLi9_5: '<strong>Technical security data:</strong> for the period strictly necessary for security and operational purposes.',
+        privP9_2: 'Payloads and individual results of remote computations are not retained in Vendor archives, in accordance with the technical configuration described in this notice.',
+        privH10: '10. Cookies and Tracking Technologies',
+        privP10_1: 'The website may use technical cookies necessary for browsing and proper operation of its features.',
+        privP10_2: 'Any use of analytics, profiling, or non-essential third-party cookies will be governed in accordance with applicable law.',
+        privP10_3: 'Where required, consent will be collected via a dedicated preference management system.',
+        privP10_4: 'For detailed information on cookies actually used, please consult any dedicated Cookie Policy.',
+        privH11: '11. Rights of Data Subjects',
+        privP11_1: 'Data subjects may exercise, within the limits and under the conditions set by the GDPR, the following rights:',
+        privLi11_1: 'access to their personal data;',
+        privLi11_2: 'rectification of inaccurate data;',
+        privLi11_3: 'erasure of data, where applicable;',
+        privLi11_4: 'restriction of processing;',
+        privLi11_5: 'objection to processing, in the cases provided for;',
+        privLi11_6: 'data portability, where applicable;',
+        privLi11_7: 'withdrawal of previously given consent, without affecting the lawfulness of processing prior to withdrawal.',
+        privP11_2: 'Requests may be sent to the email address indicated in Section 1.',
+        privP11_3: 'Data subjects also have the right to lodge a complaint with the Italian Data Protection Authority – Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).',
+        privH12: '12. Processing Relating to Employees of Client Companies',
+        privP12_1: 'Companies using TeamOff Sync are responsible for verifying the lawfulness of processing their employees\' data and providing them with the information required by law.',
+        privP12_2: 'The client must also ensure that use of the software aligns with its internal policies, staff privacy notices, and applicable labor and data protection laws.',
+        privP12_3: 'This notice does not replace the privacy notice that each company must provide to its own employees.',
+        privH13: '13. Changes to This Privacy Policy',
+        privP13_1: 'The Vendor reserves the right to update this Privacy Policy in the event of regulatory, technical, or organizational changes affecting personal data processing.',
+        privP13_2: 'The updated version will be published on this page with the date of the last update.',
+        privP13_3: 'For further information, you may contact the Vendor using the details in Section 1.',
 
-      if (!azienda) {
-        showFeedback('Inserisci il nome della tua azienda o studio.', false);
-        return;
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showFeedback('Inserisci un indirizzo email aziendale valido.', false);
-        return;
-      }
-      if (!$('chkPrivacyModal').checked) {
-        showFeedback('Seleziona la casella di accettazione dell\'Informativa sulla Privacy.', false);
-        return;
-      }
+        /* Contact & Modal */
+        contactTitle: 'Questions before activating?',
+        contactDesc: 'You can start your <strong>30-Day Free Demo</strong> right now or write to us to activate the Standard (€29/year) or PRO (€59/year) plan directly.',
+        contactWriteBtn: 'Email teamoffsync@gmail.com',
+        footerBrand: '<strong>TeamOff Sync</strong> &mdash; Privacy-First Company Leave Management',
+        footHome: 'Home',
+        footPrices: 'Pricing',
+        footContact: 'Contact',
+        modLblPlan: 'Selected Plan',
+        modOptTrial: 'Free DEMO Trial (30 days — €0)',
+        modOptStd: 'STANDARD (12 months — €29/year Launch Price)',
+        modOptPro: 'PRO (12 months — €59/year Launch Price)',
+        modLblCompany: 'Company / Firm Name *',
+        modPhCompany: 'e.g. Acme Ltd',
+        modLblEmail: 'Admin Master Work Email *',
+        modPhEmail: 'john.doe@company.com',
+        modLblNotes: 'Notes or Requests (optional)',
+        modPhNotes: 'e.g. Billing details or approximate team size...',
+        modPrivacyCheck: 'I have read and accept the <a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Privacy Policy</a> for license activation and management.',
+        modTrialTitle: 'Activate Free DEMO (30 Days)',
+        modTrialSub: 'Instant generation: you will immediately receive your Trial key and personal spreadsheet copy via email.',
+        modTrialBtn: 'Generate Demo Now',
+        modStdTitle: 'Request STANDARD Plan (€29/year)',
+        modStdSub: 'Submit your request: you will receive payment details by email and, once settled, your license key and spreadsheet link.',
+        modStdBtn: 'Request STANDARD Plan (€29)',
+        modProTitle: 'Request PRO Plan (€59/year)',
+        modProSub: 'Submit your request: you will receive payment details by email and, once settled, your PRO key and spreadsheet link.',
+        modProBtn: 'Request PRO Plan (€59)',
+        errCompany: 'Please enter your company or firm name.',
+        errEmail: 'Please enter a valid work email address.',
+        errPrivacy: 'Please check the box to accept the Privacy Policy.',
+        btnCreating: 'Generating key and spreadsheet...',
+        errActivation: 'Activation error: ',
+        errRetry: 'please try again shortly.',
+        errServer: 'Unable to reach the activation server. Please email us at ',
+        okTrialHtml: '<strong>Demo activated successfully!</strong><br>Client Code: <strong>{code}</strong><br>License Key: <code>{key}</code><br><br>We sent an email to <strong>{email}</strong> with your activation details.',
+        okOpenSheet: '<br><a href="{url}" target="_blank" style="color:#065f46;font-weight:bold;">Open your Master Spreadsheet now &rarr;</a>',
+        mailSubOrder: 'Plan {plan} Activation Request - {company}',
+        mailBodyOrder: 'Hello TeamOff Sync,\n\nI would like to activate an annual license:\n- Selected Plan: {plan} — {price}\n- Company: {company}\n- Admin Master Email: {email}\n{notesLine}\nPlease send payment instructions so I can receive the license key and spreadsheet link.\n\nThank you.',
+        mailNotesPrefix: '- Notes: ',
+        priceStrStd: '€29/year (STANDARD Launch Offer)',
+        priceStrPro: '€59/year (PRO Launch Offer)',
+        okOrderHtml: '<strong>Request prepared for the {plan} plan!</strong><br>If your email client did not open automatically, please send an email to <strong>{vendor}</strong> with:<br>&bull; Plan: <strong>{price}</strong><br>&bull; Company: <strong>{company}</strong><br>&bull; Admin Email: <strong>{email}</strong><br><br>You will promptly receive payment details and, upon confirmation, your license key and spreadsheet link.'
+      },
 
-      // FLUSSO 1: DEMO GRATUITA IMMEDIATA TRAMITE BACKEND
-      if (piano === 'TRIAL') {
-        const btn = $('btnSubmitPiano');
-        btn.disabled = true;
-        btn.textContent = 'Creazione chiave e foglio in corso...';
+      es: {
+        metaTitle: 'TeamOff Sync | Adiós a Excel para las Vacaciones — Desde 29€/año',
+        metaDesc: 'Planifica vacaciones, bolsa de horas y turnos rotativos de tu equipo sin Excel. Empleados ilimitados, datos en tu Google Drive. Prueba gratis 30 días.',
+        promoBar: 'OFERTA DE LANZAMIENTO: Empleados ilimitados sin cuotas mensuales por usuario &bull; <span>Standard 29€/año</span> &bull; <span>PRO 59€/año</span>',
+        navHow: 'Cómo Funciona',
+        navFeatures: 'Funcionalidades',
+        navSecurity: 'Datos y Privacidad',
+        navPricing: 'Precios',
+        navPrivacy: 'Política de Privacidad',
+        navDemoBtn: 'Probar Demo Gratis',
+        heroBadge: 'Basta de Hojas Excel Rotas y Cuotas por Empleado',
+        heroH1: 'Organiza las vacaciones de tu equipo en 5 minutos, <span>sin pelearte con Excel.</span>',
+        heroDesc: '<strong>TeamOff Sync</strong> es el portal web listo para usar que calcula automáticamente horas devengadas, saldos y turnos rotativos. Los datos de tus empleados permanecen en <strong>tu Google Drive</strong> y pagas una única tarifa fija anual por toda la empresa.',
+        heroBul1: 'Empleados y administradores ilimitados (cero costes por usuario)',
+        heroBul2: 'Cálculo automático de jornada completa, parcial, festivos y festivo local',
+        heroBul3: 'Demo gratuita de 30 días con activación inmediata por email',
+        heroCtaDemo: 'Activar Demo Gratuita 30d',
+        heroCtaWatch: 'Ver el Programa',
+        heroCardSub: 'Acceso de empleados con código OTP por email &bull; Sin contraseñas que recordar &bull; Funciona en PC y Móvil',
+        heroCardPrice: 'Precio de Lanzamiento desde <strong>29€ / año</strong><br><span>(menos de 2,50€ al mes para toda la empresa)</span>',
+        vsTitle: '¿Por qué abandonar las hojas Excel compartidas?',
+        vsSub: 'No necesitas un software de RR. HH. complejo de cientos de euros al año para planificar bien las vacaciones de tu equipo.',
+        vsBadTitle: 'Con el típico archivo Excel o papel',
+        vsBad1: 'Fórmulas borradas por error o versiones duplicadas del archivo',
+        vsBad2: 'Horas restantes calculadas a mano con errores en jornadas parciales y festivos',
+        vsBad3: 'Dos personas clave del mismo departamento de vacaciones la misma semana',
+        vsBad4: 'Emails y mensajes de WhatsApp infinitos preguntando "¿cuántas vacaciones me quedan?"',
+        vsGoodTitle: 'Con TeamOff Sync en tu Google Drive',
+        vsGood1: 'Cada empleado ve su saldo actualizado al minuto en tiempo real',
+        vsGood2: 'Tablero global para el Admin con alerta cromática de criticidad',
+        vsGood3: 'Bloqueo automático de solapamientos entre compañeros incompatibles (PRO)',
+        vsGood4: 'Rotación automática de vacaciones con desplazamiento en cascada (PRO)',
+        showTitle: 'Mira TeamOff Sync en acción',
+        showSub: 'Interfaz limpia e intuitiva para empleados, control total para administradores. Haz clic en cada pantalla para ampliarla.',
+        zoomHint: '🔍 Clic para ampliar',
+        lbCap1: 'Vista Empleado: selección de vacaciones en el calendario anual y contadores de horas en tiempo real',
+        lbCap2: 'Vista Admin: Resumen de Horas del Personal con gestión de Jornada Completa, Parcial y saldo año anterior',
+        lbCap3: 'Tablero Global Admin: alerta automática de criticidad de ausencias y conflictos entre compañeros incompatibles',
+        show1Badge: '1. Experiencia del Empleado',
+        show1Title: 'Un clic para pedir vacaciones, cero dudas sobre el saldo',
+        show1Desc: 'Cada empleado entra con su correo corporativo y un código OTP instantáneo, sin instalar apps. Solo tiene que hacer clic en los días laborables del calendario.',
+        show1Pt1: 'Contadores en vivo de <strong>Horas Devengadas</strong>, <strong>Planificadas</strong> y <strong>Restantes</strong> siempre visibles',
+        show1Pt2: 'Festivos nacionales, festivo local y descansos bloqueados automáticamente',
+        show1Pt3: 'Vacaciones del año anterior resaltadas en naranja suave sin descontar del saldo actual',
+        show2Badge: '2. Control Contable y Nóminas',
+        show2Title: 'Cuadro de horas siempre cuadrado, incluso con Jornadas Parciales',
+        show2Desc: 'Olvida los recálculos manuales entre jornadas completas de 40 horas y contratos parciales de 24 o 30 horas en días concretos.',
+        show2Pt1: 'Cálculo proporcional al horario contractual de cada día (Lun–Dom)',
+        show2Pt2: 'Columna dedicada a vacaciones disfrutadas a cuenta del año anterior',
+        show2Pt3: 'Verificación inmediata de <strong>2 semanas consecutivas</strong> e impresión PDF en un clic',
+        show3Badge: '3. Control Admin y Plan PRO',
+        show3Title: 'Anticípate a los cuellos de botella y evita solapamientos',
+        show3Desc: 'En el <strong>Tablero Global de Vacaciones</strong> el administrador tiene visión completa del equipo y puede editar cualquier día haciendo clic en la casilla.',
+        show3Pt1: '<strong>Alerta de Criticidad (Rojo):</strong> salta al superar el umbral de ausencias simultáneas',
+        show3Pt2: '<strong>Grupos Incompatibles (Morado — PRO):</strong> avisa al instante si dos perfiles clave del mismo equipo coinciden',
+        show3Pt3: 'Filtro rápido por empleado para revisar sus turnos individuales',
+        featTitle: 'Todo lo que necesitas para tu Plan de Vacaciones',
+        featSub: 'Operativo en pocos minutos: importas la plantilla, envías el enlace y el sistema hace los cálculos por ti.',
+        feat1Title: 'Cálculo Automático de Horas y Jornada Parcial',
+        feat1Desc: 'Gestiona semanas de 5, 6 o 7 días, horarios personalizados por día, festivos nacionales/locales y arrastre del año anterior.',
+        feat2Title: 'Tablero Global y Umbral de Criticidad',
+        feat2Desc: 'Vista anual completa de la empresa: defines el máximo de ausencias simultáneas antes de marcar alerta en rojo.',
+        feat3Title: 'Grupos Incompatibles <span class="tag-pro">PRO</span>',
+        feat3Desc: 'Crea grupos de compañeros que no deben ausentarse juntos: el tablero resalta cualquier conflicto al instante.',
+        feat4Title: 'Rotación Automática y "Juego del 15" <span class="tag-pro">PRO</span>',
+        feat4Desc: 'Genera en un clic turnos rotativos de 1 o 2 semanas consecutivas y arrastra bloques con desplazamiento en cascada.',
+        feat5Title: 'Resumen de Horas e Impresión PDF',
+        feat5Desc: 'Informe completo con horas devengadas, planificadas, restantes y año anterior, listo para filtrar o imprimir en PDF.',
+        feat6Title: 'Acceso OTP y Marca Blanca',
+        feat6Desc: 'Personaliza el portal con el logo y nombre de tu empresa. Los empleados acceden por OTP sin instalar nada.',
 
-        try {
-          const resp = await fetch(LANDING_CONFIG.serverWebAppUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'creaLicenzaDaLanding',
-              landingSecret: LANDING_CONFIG.landingSecret,
-              payload: {
-                piano: 'TRIAL',
-                azienda: azienda,
-                email: email
-              }
-            })
-          });
+        /* Privacidad y Protección de Datos */
+        pfTitle: 'Privacidad y protección de datos',
+        pfLead: 'Los datos de tus empleados permanecen bajo tu control.',
+        pfDesc: 'TeamOff Sync está diseñado según principios de minimización de datos y privacidad desde el diseño (privacy by design), con una clara separación entre la información empresarial y el motor remoto de cálculo.',
+        pfSubHead: 'Cómo protegemos la información:',
+        pfLi1: '<strong>Bases de datos separadas:</strong> los nombres, correos electrónicos y datos identificativos de los empleados se gestionan en la hoja de Google del cliente y no se transmiten al motor Vendor durante las operaciones normales de cálculo.',
+        pfLi2: '<strong>Cálculo sin identificadores individuales:</strong> el motor remoto recibe exclusivamente los valores y parámetros técnicos necesarios para ejecutar los cálculos solicitados.',
+        pfLi3: '<strong>Sin correlación entre empleados:</strong> las solicitudes de cálculo son independientes y no utilizan identificadores persistentes de los trabajadores.',
+        pfLi4: '<strong>Sin almacenamiento de datos de cálculo:</strong> los payloads y los resultados individuales no se guardan en archivos ni bases de datos del Vendor.',
+        pfLi5: '<strong>Separación de funciones:</strong> el sistema Vendor gestiona las licencias y verificaciones técnicas, sin acceder directamente a los datos personales presentes en las hojas de Google de los clientes.',
+        pfSideTitle: 'Transparencia y responsabilidad',
+        pfSideP1: 'El cliente mantiene el control de los datos introducidos en su propio entorno Google. Los procesamientos remotos se limitan a las funcionalidades solicitadas por el software.',
+        pfSideP2: 'La configuración técnica está diseñada para reducir al mínimo la información accesible al proveedor y limitar la exposición de los datos de los empleados.',
+        pfSideP3: 'La calificación de los roles de privacidad y de las posibles obligaciones del RGPD depende de las modalidades específicas de uso del servicio y de los tratamientos efectivamente realizados.',
+        pfSideLink: 'Para más información consulta nuestra <a href="#privacy">Política de Privacidad</a>.',
 
-          const json = await resp.json();
-          btn.disabled = false;
-          btn.textContent = 'Genera Demo Subito';
+        /* Pricing */
+        priceTitle: 'Elige tu plan — Oferta de Lanzamiento',
+        priceSub: 'Cuota fija anual por empresa. Sin costes adicionales si contratas más personal.',
+        planTrialBadge: 'Activación Inmediata',
+        planTrialDesc: 'Prueba el sistema en tu Drive antes de decidir',
+        planTrialUnit: '/ 30 días',
+        planTrialSub: 'Sin tarjeta de crédito',
+        planTrialLi1: 'Copia inmediata del archivo Master en tu Drive',
+        planTrialLi2: 'Clave de licencia enviada al instante por email',
+        planTrialLi3: 'Calendario de vacaciones y cálculo automático de horas',
+        planTrialLi4: 'Tablero global y umbral de criticidad',
+        planTrialLi5: 'Impresión / Exportación PDF',
+        planTrialLi6: 'Grupos Incompatibles y Rotación Automática',
+        planTrialBtn: 'Iniciar Demo Gratuita Ahora',
+        planStdBadge: 'Precio Lanzamiento',
+        planStdDesc: 'Ideal para pequeños equipos y despachos profesionales',
+        planYearUnit: '/ año',
+        planUnlimitedSub: 'Empleados y Admins ilimitados',
+        planStdLi1: 'Licencia válida 12 meses desde la activación',
+        planStdLi2: 'Empleados y administradores ilimitados',
+        planStdLi3: 'Cálculo de jornada parcial, festivos y festivo local',
+        planStdLi4: 'Resumen de Horas completo + <strong>Impresión PDF</strong>',
+        planStdLi5: 'Logo y nombre de empresa personalizados (Marca Blanca)',
+        planStdLi6: 'Grupos Incompatibles (bloqueo de solapamientos)',
+        planStdLi7: 'Rotación Automática + Timeline "Juego del 15"',
+        planStdBtn: 'Solicitar Standard a 29€/año',
+        planProRibbon: 'Más Elegido',
+        planProBadge: 'Precio Lanzamiento &bull; Todo Incluido',
+        planProDesc: 'Para empresas, departamentos y turnos con reglas avanzadas',
+        planProLi1: '<strong>Todas las funciones del plan STANDARD</strong>',
+        planProLi2: '<strong>Grupos Incompatibles Drag &amp; Drop:</strong> evita ausencias simultáneas de puestos clave',
+        planProLi3: '<strong>Rotación Automática:</strong> planifica turnos de 1 o 2 semanas consecutivas',
+        planProLi4: '<strong>Timeline interactiva "Juego del 15":</strong> mueve bloques con desplazamiento en cascada',
+        planProLi5: 'Soporte prioritario por email',
+        planProBtn: 'Solicitar PRO a 59€/año',
+        compTitle: 'Comparativa Rápida de Planes',
+        compThFeat: 'Funcionalidad',
+        compThDemo: 'DEMO (30d)',
+        compThStd: 'STANDARD (29€/año)',
+        compThPro: 'PRO (59€/año)',
+        compRow1: 'Número de Empleados y Admins',
+        compUnlimited: 'Ilimitados',
+        compRow2: 'Cálculo automático de horas, jornada parcial y festivos',
+        compRow3: 'Tablero Global con alerta cromática de criticidad',
+        compRow4: 'Marca Blanca (Logo y Nombre) e Invitaciones por Email',
+        compRow5: 'Resumen de Horas completo sin límites e Impresión PDF',
+        compPreview: 'Vista previa',
+        compRow6: 'Grupos Incompatibles (evita solapamientos de equipo)',
+        compRow7: 'Planificación Automática por Rotación (1 o 2 semanas)',
+        compRow8: 'Timeline interactiva en cascada ("Juego del 15")',
 
-          if (!json.ok) {
-            showFeedback('Errore durante l\'attivazione: ' + (json.error || 'riprova tra poco.'), false);
-            return;
-          }
+        /* Política de Privacidad Completa */
+        privTitle: 'Información sobre el tratamiento de datos personales',
+        privSub: 'Política de Privacidad – TeamOff Sync conforme al Reglamento (UE) 2016/679 («RGPD»).',
+        privDocTitle: 'Política de Privacidad – TeamOff Sync',
+        privDocDate: 'Última actualización: 16 de diciembre de 2026',
+        privIntro1: 'La presente política describe cómo el proveedor de TeamOff Sync (en adelante, el «Vendor») recopila y trata los datos personales de los usuarios que visitan el sitio web, solicitan una versión de prueba, adquieren una licencia o utilizan el software.',
+        privIntro2: 'El tratamiento se realiza conforme al Reglamento (UE) 2016/679 («RGPD») y a la normativa italiana aplicable.',
+        privH1: '1. Responsable del tratamiento',
+        privP1: 'El responsable del tratamiento de los datos personales recogidos a través del sitio web y para la gestión comercial y administrativa de TeamOff Sync es:',
+        privLi1_1: '<strong>Titular:</strong> Alexander Colla',
+        privLi1_2: '<strong>Código fiscal:</strong> CLLLND80D05H620O',
+        privLi1_3: '<strong>Domicilio profesional:</strong> Via Vittorio Veneto 19 ì, Rovigo (Italia)',
+        privLi1_4: '<strong>Email de contacto:</strong> <a href="mailto:teamoffsync@gmail.com">teamoffsync@gmail.com</a>',
+        privLi1_5: '<strong>Sitio web:</strong> <a href="https://teamoffsync.github.io/" target="_blank">https://teamoffsync.github.io/</a>',
+        privP1b: 'Para solicitudes relativas a la protección de datos personales puede utilizarse la dirección de correo indicada.',
+        privH2: '2. Tipologías de datos tratados',
+        privP2: 'El Vendor puede tratar las siguientes categorías de datos.',
+        privH2_1: '2.1 Datos recogidos a través del sitio web',
+        privP2_1: 'Cuando un usuario solicita información, una prueba gratuita o una licencia, pueden recogerse:',
+        privLi2_1a: 'nombre y apellidos de la persona de contacto;',
+        privLi2_1b: 'denominación de la empresa;',
+        privLi2_1c: 'correo electrónico del administrador o contacto;',
+        privLi2_1d: 'información y notas introducidas voluntariamente en el formulario;',
+        privLi2_1e: 'comunicaciones intercambiadas por correo electrónico.',
+        privH2_2: '2.2 Datos relativos a las licencias',
+        privP2_2a: 'Para gestionar la activación y el funcionamiento de las licencias TeamOff Sync pueden tratarse:',
+        privLi2_2a: 'código de cliente;',
+        privLi2_2b: 'clave de licencia;',
+        privLi2_2c: 'plan asociado a la licencia;',
+        privLi2_2d: 'fecha de activación y vencimiento;',
+        privLi2_2e: 'estado de la licencia;',
+        privLi2_2f: 'identificador técnico de la hoja de Google asociada a la instalación;',
+        privLi2_2g: 'fecha de la última verificación técnica;',
+        privLi2_2h: 'contador de solicitudes de verificación o uso;',
+        privLi2_2i: 'anotaciones técnicas necesarias para la gestión del servicio.',
+        privP2_2b: 'Esta información se utiliza para identificar la instalación, verificar la validez de la licencia y gestionar la relación con el cliente.',
+        privH2_3: '2.3 Datos técnicos de navegación',
+        privP2_3a: 'Durante la navegación pueden adquirirse datos técnicos necesarios para el funcionamiento y la seguridad, como direcciones IP, datos del navegador, fecha/hora y datos de conexión.',
+        privP2_3b: 'La recogida efectiva depende de los servicios de alojamiento, seguridad y monitorización empleados.',
+        privH3: '3. Finalidades y bases jurídicas del tratamiento',
+        privP3: 'Los datos se tratan para las siguientes finalidades:',
+        privH3_A: 'A. Gestión de solicitudes y contactos',
+        privLi3_A1: 'responder a solicitudes de información;',
+        privLi3_A2: 'gestionar solicitudes de prueba gratuita;',
+        privLi3_A3: 'aclarar funcionalidades del software.',
+        privP3_A: '<strong>Base jurídica:</strong> ejecución de medidas precontractuales a petición del interesado (art. 6.1.b RGPD) o interés legítimo del responsable en gestionar comunicaciones recibidas (art. 6.1.f RGPD).',
+        privH3_B: 'B. Gestión de licencias y relación comercial',
+        privLi3_B1: 'activar y verificar licencias;',
+        privLi3_B2: 'gestionar duración y vencimiento de los periodos de uso;',
+        privLi3_B3: 'verificar el correcto funcionamiento del software;',
+        privLi3_B4: 'prestar soporte técnico;',
+        privLi3_B5: 'gestionar renovaciones y comunicaciones administrativas.',
+        privP3_B: '<strong>Base jurídica:</strong> ejecución de un contrato o medidas precontractuales (art. 6.1.b RGPD).',
+        privH3_C: 'C. Obligaciones fiscales y administrativas',
+        privLi3_C1: 'cumplir obligaciones contables, fiscales y administrativas;',
+        privLi3_C2: 'conservar la documentación exigida por la ley.',
+        privP3_C: '<strong>Base jurídica:</strong> cumplimiento de una obligación legal (art. 6.1.c RGPD).',
+        privH3_D: 'D. Seguridad y prevención de usos no autorizados',
+        privLi3_D1: 'verificar la validez de las licencias;',
+        privLi3_D2: 'prevenir usos no autorizados;',
+        privLi3_D3: 'garantizar la seguridad e integridad del servicio.',
+        privP3_D: '<strong>Base jurídica:</strong> interés legítimo del responsable (art. 6.1.f RGPD), previa ponderación con los derechos de los interesados.',
+        privH3_E: 'E. Comunicaciones promocionales',
+        privP3_E1: 'Las comunicaciones promocionales no necesarias para la gestión comercial solo se realizarán conforme a la normativa aplicable.',
+        privP3_E2: 'Cuando proceda, se solicitará consentimiento expreso, revocable en cualquier momento.',
+        privH4: '4. Arquitectura de TeamOff Sync y gestión de datos de empleados',
+        privP4_1: 'TeamOff Sync emplea una arquitectura compuesta por un entorno cliente instalado en el espacio Google del cliente y un motor remoto de cálculo gestionado por el Vendor.',
+        privP4_2: 'La arquitectura está diseñada bajo principios de minimización de datos y privacidad desde el diseño.',
+        privH4_1: '4.1 Datos conservados en el entorno del cliente',
+        privP4_1a: 'Los datos identificativos de los empleados (nombres, correos) se gestionan en el entorno Google del cliente mediante la hoja de cálculo y los scripts asociados.',
+        privP4_1b: 'El Vendor no accede directamente a las fichas personales presentes en las hojas de Google de los clientes.',
+        privH4_2: '4.2 Datos transmitidos al motor remoto',
+        privP4_2a: 'Para realizar los cálculos solicitados, el cliente transmite al motor remoto únicamente los valores y parámetros técnicos necesarios (fechas, horarios, minutos devengados, bolsas de horas).',
+        privP4_2b: 'Las solicitudes normales de cálculo no incluyen nombres, correos ni identificadores individuales de los empleados.',
+        privP4_2c: 'El motor no dispone de la tabla de correspondencia entre los registros transmitidos y los empleados del cliente.',
+        privH4_3: '4.3 Procesamiento y no conservación de payloads',
+        privP4_3a: 'Las solicitudes de cálculo se procesan durante la ejecución de cada petición y los resultados se devuelven al cliente.',
+        privP4_3b: 'Según la configuración técnica del servicio:',
+        privLi4_3a: 'los payloads de cálculo no se guardan en hojas, bases de datos ni archivos del Vendor;',
+        privLi4_3b: 'los resultados individuales no se conservan;',
+        privLi4_3c: 'no se mantienen identificadores individuales persistentes;',
+        privLi4_3d: 'las solicitudes no se vinculan entre sí mediante identificadores de empleados.',
+        privP4_3c: 'El Vendor conserva por separado los datos técnicos y administrativos necesarios para gestionar las licencias.',
+        privH4_4: '4.4 Autenticación y envío de invitaciones',
+        privP4_4a: 'El envío de códigos OTP e invitaciones se ejecuta mediante los scripts en el entorno Google del cliente usando el servicio de correo de su propia cuenta.',
+        privP4_4b: 'Estas operaciones no pasan por el motor remoto del Vendor.',
+        privH4_5: '4.5 Roles de privacidad en el uso del software',
+        privP4_5a: 'El cliente utiliza TeamOff Sync en su organización y sigue siendo responsable de los datos personales de sus empleados, sus finalidades y las cláusulas informativas.',
+        privP4_5b: 'La calificación del Vendor respecto a las operaciones remotas debe evaluarse según las condiciones efectivas del servicio, las instrucciones del cliente y la naturaleza de los datos.',
+        privP4_5c: 'La ausencia de identificadores directos y la no conservación de payloads son medidas de minimización, pero no excluyen automáticamente las obligaciones del RGPD.',
+        privH5: '5. Naturaleza de la entrega de datos',
+        privP5_1: 'Facilitar los datos solicitados para gestionar una consulta, prueba gratuita o licencia es necesario para prestar dichas funciones.',
+        privP5_2: 'La falta de los datos indispensables puede impedir responder, activar la licencia o prestar soporte.',
+        privP5_3: 'Los datos adicionales u opcionales no son obligatorios.',
+        privH6: '6. Modalidades de tratamiento y medidas de seguridad',
+        privP6_1: 'El tratamiento se realiza por medios electrónicos con medidas técnicas y organizativas destinadas a proteger los datos frente a accesos no autorizados, pérdida o alteración.',
+        privP6_2: 'El Vendor aplica, en relación con los tratamientos realizados, medidas como:',
+        privLi6_1: 'separación entre datos comerciales y datos de cálculo;',
+        privLi6_2: 'limitación de acceso a la información administrativa;',
+        privLi6_3: 'gestión de licencias mediante claves dedicadas;',
+        privLi6_4: 'minimización de la información transmitida;',
+        privLi6_5: 'ausencia de almacenamiento de payloads de cálculo;',
+        privLi6_6: 'protección de los entornos y herramientas de gestión.',
+        privP6_3: 'Estas medidas se revisan periódicamente en función del servicio y los riesgos.',
+        privH7: '7. Destinatarios de los datos',
+        privP7_1: 'Los datos pueden ser tratados por proveedores necesarios para el funcionamiento del sitio y del software, dentro de sus respectivas funciones:',
+        privP7_2: 'Entre ellos:',
+        privLi7_1: 'Google LLC y empresas de su grupo, por los servicios Google utilizados (Apps Script, Sheets, Drive, correo);',
+        privLi7_2: 'proveedores de alojamiento e infraestructura web, en su caso;',
+        privLi7_3: 'asesores fiscales, administrativos y legales;',
+        privLi7_4: 'autoridades públicas cuando lo exija la ley.',
+        privP7_3: 'Los encargados que tratan datos por cuenta del Vendor se regulan conforme a los roles aplicables.',
+        privP7_4: 'Los datos personales no se venden ni ceden a terceros con fines comerciales propios.',
+        privH8: '8. Transferencias fuera del Espacio Económico Europeo',
+        privP8_1: 'El uso de servicios tecnológicos de terceros puede implicar transferencias de datos fuera del Espacio Económico Europeo.',
+        privP8_2: 'En tal caso, el Vendor verifica el cumplimiento del RGPD mediante decisiones de adecuación o garantías adecuadas (arts. 44 y ss. RGPD).',
+        privP8_3: 'Para más detalle, consúltese la documentación contractual y de privacidad de los respectivos proveedores.',
+        privH9: '9. Plazos de conservación',
+        privP9_1: 'Los datos se conservan durante el tiempo necesario para cada finalidad:',
+        privLi9_1: '<strong>Solicitudes de información:</strong> el tiempo necesario para atender la consulta y comunicaciones posteriores.',
+        privLi9_2: '<strong>Solicitudes de prueba gratuita:</strong> durante la prueba y el tiempo estrictamente necesario para su gestión comercial.',
+        privLi9_3: '<strong>Datos de licencias:</strong> durante la relación contractual y el plazo necesario para gestionar posibles reclamaciones.',
+        privLi9_4: '<strong>Documentación fiscal y administrativa:</strong> durante los plazos legales exigidos.',
+        privLi9_5: '<strong>Datos técnicos de seguridad:</strong> el tiempo estrictamente necesario para la seguridad.',
+        privP9_2: 'Los payloads y resultados individuales de los cálculos remotos no se conservan en los archivos del Vendor.',
+        privH10: '10. Cookies y tecnologías de seguimiento',
+        privP10_1: 'El sitio puede utilizar cookies técnicas necesarias para la navegación y el funcionamiento.',
+        privP10_2: 'Cualquier uso de cookies analíticas, publicitarias o de terceros no esenciales se regirá por la normativa aplicable.',
+        privP10_3: 'Cuando sea exigible, se recabará el consentimiento mediante un gestor de preferencias.',
+        privP10_4: 'Para más detalles, consúltese la Política de Cookies correspondiente.',
+        privH11: '11. Derechos de los interesados',
+        privP11_1: 'Los interesados pueden ejercer, en los términos del RGPD, los derechos de:',
+        privLi11_1: 'acceso a sus datos personales;',
+        privLi11_2: 'rectificación de datos inexactos;',
+        privLi11_3: 'supresión de los datos cuando proceda;',
+        privLi11_4: 'limitación del tratamiento;',
+        privLi11_5: 'oposición al tratamiento;',
+        privLi11_6: 'portabilidad de los datos, cuando sea aplicable;',
+        privLi11_7: 'retirada del consentimiento sin afectar a la licitud previa.',
+        privP11_2: 'Las solicitudes pueden enviarse al correo indicado en la sección 1.',
+        privP11_3: 'Asimismo, asiste el derecho a reclamar ante la autoridad de control competente (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).',
+        privH12: '12. Tratamientos relativos a empleados de empresas clientes',
+        privP12_1: 'Las empresas usuarias de TeamOff Sync son responsables de verificar la licitud del tratamiento de los datos de sus empleados y de informarles conforme a la ley.',
+        privP12_2: 'El cliente debe verificar que el uso del software cumpla con sus políticas internas y la normativa laboral y de protección de datos.',
+        privP12_3: 'La presente política no sustituye a la información de privacidad que cada empresa debe facilitar a su personal.',
+        privH13: '13. Modificaciones de esta política',
+        privP13_1: 'El Vendor se reserva el derecho de actualizar esta Política de Privacidad ante cambios normativos, técnicos u organizativos.',
+        privP13_2: 'La versión actualizada se publicará en esta página con su fecha de actualización.',
+        privP13_3: 'Para más información puede contactarse con el Vendor en los datos de la sección 1.',
 
-          const d = json.data || {};
-          showFeedback(
-            '<strong>Demo attivata con successo!</strong><br>' +
-            'Codice Cliente: <strong>' + (d.codiceCliente || '') + '</strong><br>' +
-            'Chiave Licenza: <code>' + (d.chiave || '') + '</code><br><br>' +
-            'Abbiamo inviato una email a <strong>' + email + '</strong> con i dati di attivazione. ' +
-            (d.copiedFileUrl ? '<br><a href="' + d.copiedFileUrl + '" target="_blank" style="color:#065f46;font-weight:bold;">Apri subito il tuo Foglio Master &rarr;</a>' : ''),
-            true
-          );
-        } catch (err) {
-          btn.disabled = false;
-          btn.textContent = 'Genera Demo Subito';
-          showFeedback('Impossibile contattare il server di attivazione. Scrivici a ' + LANDING_CONFIG.vendorEmail, false);
-        }
-        return;
-      }
+        /* Contacto & Modal */
+        contactTitle: '¿Tienes dudas antes de activar?',
+        contactDesc: 'Puedes probar ahora la <strong>Demo Gratuita durante 30 días</strong> o escribirnos para activar directamente el plan Standard (29€/año) o PRO (59€/año).',
+        contactWriteBtn: 'Escríbenos a teamoffsync@gmail.com',
+        footerBrand: '<strong>TeamOff Sync</strong> &mdash; Gestión de Vacaciones Empresariales Privacy-First',
+        footHome: 'Inicio',
+        footPrices: 'Precios',
+        footContact: 'Contacto',
+        modLblPlan: 'Plan Seleccionado',
+        modOptTrial: 'DEMO Trial Gratuita (30 días — 0€)',
+        modOptStd: 'STANDARD (12 meses — 29€/año Precio Lanzamiento)',
+        modOptPro: 'PRO (12 meses — 59€/año Precio Lanzamiento)',
+        modLblCompany: 'Nombre de la Empresa / Despacho *',
+        modPhCompany: 'Ej. Estudio García S.L.',
+        modLblEmail: 'Email Corporativo Admin Master *',
+        modPhEmail: 'carlos.garcia@empresa.es',
+        modLblNotes: 'Notas o Consultas (opcional)',
+        modPhNotes: 'Ej. Datos de facturación o número aproximado de empleados...',
+        modPrivacyCheck: 'He leído y acepto la <a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Política de Privacidad</a> para la activación y gestión de la licencia.',
+        modTrialTitle: 'Activar DEMO Gratuita (30 Días)',
+        modTrialSub: 'Generación inmediata: recibirás al instante por email tu clave Trial y tu copia personal de la hoja.',
+        modTrialBtn: 'Generar Demo Ahora',
+        modStdTitle: 'Solicitar Plan STANDARD (29€/año)',
+        modStdSub: 'Envía la solicitud: recibirás por email los datos de pago y, una vez abonado, la clave de licencia y el enlace a tu hoja.',
+        modStdBtn: 'Solicitar Plan STANDARD (29€)',
+        modProTitle: 'Solicitar Plan PRO (59€/año)',
+        modProSub: 'Envía la solicitud: recibirás por email los datos de pago y, una vez abonado, la clave PRO y el enlace a tu hoja.',
+        modProBtn: 'Solicitar Plan PRO (59€)',
+        errCompany: 'Introduce el nombre de tu empresa o despacho.',
+        errEmail: 'Introduce un correo electrónico corporativo válido.',
+        errPrivacy: 'Marca la casilla de aceptación de la Política de Privacidad.',
+        btnCreating: 'Generando clave y hoja...',
+        errActivation: 'Error durante la activación: ',
+        errRetry: 'inténtalo de nuevo en unos instantes.',
+        errServer: 'No se pudo conectar con el servidor de activación. Escríbenos a ',
+        okTrialHtml: '<strong>¡Demo activada con éxito!</strong><br>Código Cliente: <strong>{code}</strong><br>Clave Licencia: <code>{key}</code><br><br>Hemos enviado un email a <strong>{email}</strong> con los datos de activación.',
+        okOpenSheet: '<br><a href="{url}" target="_blank" style="color:#065f46;font-weight:bold;">Abrir ahora tu Hoja Master &rarr;</a>',
+        mailSubOrder: 'Solicitud Activación Plan {plan} - {company}',
+        mailBodyOrder: 'Hola TeamOff Sync,\n\nme gustaría activar una licencia anual:\n- Plan elegido: {plan} — {price}\n- Empresa: {company}\n- Email Admin Master: {email}\n{notesLine}\nQuedo a la espera de los datos para realizar el pago y recibir la clave de licencia y el enlace a la hoja.\n\nGracias.',
+        mailNotesPrefix: '- Notas: ',
+        priceStrStd: '29€/año (Oferta Lanzamiento STANDARD)',
+        priceStrPro: '59€/año (Oferta Lanzamiento PRO)',
+        okOrderHtml: '<strong>¡Solicitud preparada para el plan {plan}!</strong><br>Si tu gestor de correo no se abrió automáticamente, envía un email a <strong>{vendor}</strong> indicando:<br>&bull; Plan: <strong>{price}</strong><br>&bull; Empresa: <strong>{company}</strong><br>&bull; Email Admin: <strong>{email}</strong><br><br>Recibirás enseguida las instrucciones de pago y, tras confirmarlo, tu clave y enlace.'
+      },
 
-      // FLUSSO 2: STANDARD (29€) O PRO (59€) -> INVIO RICHIESTA PER PAGAMENTO E CONSEGNA MANUALE
-      const prezzoStr = (piano === 'PRO') ? '59€/anno (Offerta Lancio PRO)' : '29€/anno (Offerta Lancio STANDARD)';
-      const subject = encodeURIComponent('Richiesta Attivazione Piano ' + piano + ' - ' + azienda);
-      const body = encodeURIComponent(
-        'Ciao TeamOff Sync,\n\n' +
-        'vorrei attivare una licenza annuale:\n' +
-        '- Piano scelto: ' + piano + ' — ' + prezzoStr + '\n' +
-        '- Azienda: ' + azienda + '\n' +
-        '- Email Admin Master: ' + email + '\n' +
-        (note ? '- Note: ' + note + '\n' : '') +
-        '\nAttendo gli estremi per effettuare il pagamento e ricevere successivamente la chiave di licenza e il link al foglio.\n\nGrazie.'
-      );
+      de: {
+        metaTitle: 'TeamOff Sync | Schluss mit Excel für die Urlaubsplanung — Ab 29€/Jahr',
+        metaDesc: 'Planen Sie Urlaub, Stundenkonten und Rotationsschichten Ihres Teams ohne Excel. Unbegrenzte Mitarbeiter, Daten auf Ihrem Google Drive. 30 Tage kostenlos testen.',
+        promoBar: 'EINFÜHRUNGSANGEBOT: Unbegrenzte Mitarbeiter ohne monatliche Gebühren pro Nutzer &bull; <span>Standard 29€/Jahr</span> &bull; <span>PRO 59€/Jahr</span>',
+        navHow: 'So funktioniert\'s',
+        navFeatures: 'Funktionen',
+        navSecurity: 'Daten & Datenschutz',
+        navPricing: 'Preise',
+        navPrivacy: 'Datenschutzerklärung',
+        navDemoBtn: 'Gratis-Demo testen',
+        heroBadge: 'Schluss mit kaputten Excel-Tabellen & Gebühren pro Mitarbeiter',
+        heroH1: 'Organisieren Sie den Urlaub Ihres Teams in 5 Minuten, <span>ganz ohne Excel-Chaos.</span>',
+        heroDesc: '<strong>TeamOff Sync</strong> ist das sofort einsatzbereite Webportal, das Urlaubsansprüche, Reststunden und Rotationspläne automatisch berechnet. Die Daten Ihrer Mitarbeiter bleiben auf <strong>Ihrem eigenen Google Drive</strong> – zum festen Jahrespreis für das gesamte Unternehmen.',
+        heroBul1: 'Unbegrenzte Mitarbeiter und Administratoren (keine Nutzergebühren)',
+        heroBul2: 'Automatische Berechnung von Vollzeit, Teilzeit sowie gesetzlichen & regionalen Feiertagen',
+        heroBul3: '30 Tage kostenlose Demo mit sofortiger E-Mail-Aktivierung',
+        heroCtaDemo: '30-Tage-Demo kostenlos starten',
+        heroCtaWatch: 'Programm ansehen',
+        heroCardSub: 'Mitarbeiter-Login per E-Mail-OTP-Code &bull; Keine Passwörter merken &bull; Läuft auf PC & Smartphone',
+        heroCardPrice: 'Einführungspreis ab <strong>29€ / Jahr</strong><br><span>(weniger als 2,50€ pro Monat für das ganze Unternehmen)</span>',
+        vsTitle: 'Warum geteilte Excel-Tabellen ablösen?',
+        vsSub: 'Sie brauchen keine teure HR-Suite für Hunderte Euro im Jahr, um den Teamurlaub sauber zu planen.',
+        vsBadTitle: 'Mit der üblichen Excel- oder Papierliste',
+        vsBad1: 'Versehentlich gelöschte Formeln oder doppelte Dateiversionen',
+        vsBad2: 'Manuell berechnete Reststunden mit Fehlern bei Teilzeit & Feiertagen',
+        vsBad3: 'Zwei Schlüsselpersonen derselben Abteilung gleichzeitig im Urlaub',
+        vsBad4: 'Endlose E-Mails und WhatsApp-Nachrichten: „Wie viel Urlaub habe ich noch?“',
+        vsGoodTitle: 'Mit TeamOff Sync auf Ihrem Google Drive',
+        vsGood1: 'Jeder Mitarbeiter sieht sein aktuelles Stundenkonto in Echtzeit',
+        vsGood2: 'Gesamtübersicht für Admins mit farblicher Engpass-Warnung',
+        vsGood3: 'Automatische Konflikterkennung bei inkompatiblen Kollegen (PRO)',
+        vsGood4: 'Automatische Urlaubsrotation mit Kaskadenverschiebung per Drag & Drop (PRO)',
+        showTitle: 'TeamOff Sync in Aktion erleben',
+        showSub: 'Aufgeräumt und intuitiv für Mitarbeiter, volle Kontrolle für Administratoren. Klicken Sie auf einen Screenshot zum Vergrößern.',
+        zoomHint: '🔍 Klicken zum Vergrößern',
+        lbCap1: 'Mitarbeiteransicht: Jahreskalender zur Urlaubswahl und Live-Stundenzähler',
+        lbCap2: 'Admin-Ansicht: Stundenübersicht für Vollzeit, Teilzeit und Vorjahresresturlaub',
+        lbCap3: 'Globale Admin-Übersicht: automatische Engpass-Warnung und Konfliktanzeige inkompatibler Gruppen',
+        show1Badge: '1. Mitarbeiter-Erlebnis',
+        show1Title: 'Ein Klick für den Urlaubsantrag, volle Klarheit beim Restguthaben',
+        show1Desc: 'Jeder Mitarbeiter meldet sich mit seiner geschäftlichen E-Mail und einem sofortigen OTP-Code an – ohne App-Installation. Einfach Arbeitstage im Kalender anklicken.',
+        show1Pt1: 'Live-Zähler für <strong>Anspruch</strong>, <strong>Geplant</strong> und <strong>Reststunden</strong> immer im Blick',
+        show1Pt2: 'Gesetzliche Feiertage, regionale Feiertage und Ruhetage automatisch gesperrt',
+        show1Pt3: 'Resturlaub aus dem Vorjahr hellorange markiert, ohne das neue Guthaben zu belasten',
+        show2Badge: '2. Lohn- & Stundenkontrolle',
+        show2Title: 'Stundenübersicht immer aktuell – auch bei Teilzeit & Schichtmodellen',
+        show2Desc: 'Schluss mit manuellen Umrechnungen zwischen 40-Stunden-Vollzeitkräften und 24- oder 30-Stunden-Teilzeitverträgen.',
+        show2Pt1: 'Anteilige Berechnung nach vertraglicher Tagesarbeitszeit (Mo–So)',
+        show2Pt2: 'Eigene Spalte für aus dem Vorjahr genutzten Resturlaub',
+        show2Pt3: 'Sofortprüfung auf <strong>2 zusammenhängende Wochen</strong> und PDF-Druck mit einem Klick',
+        show3Badge: '3. Admin-Steuerung & PRO-Tarif',
+        show3Title: 'Engpässe früh erkennen und Überschneidungen verhindern',
+        show3Desc: 'Im <strong>Team-Urlaubsplan</strong> behält der Administrator den Gesamtüberblick und kann jeden Tag per Klick direkt bearbeiten.',
+        show3Pt1: '<strong>Engpass-Alarm (Rot):</strong> warnt bei Überschreitung der maximalen gleichzeitigen Abwesenheiten',
+        show3Pt2: '<strong>Inkompatible Gruppen (Violett — PRO):</strong> zeigt sofort an, wenn zwei Schlüsselpersonen gleichzeitig fehlen',
+        show3Pt3: 'Schnellfilter pro Mitarbeiter zur Prüfung einzelner Pläne',
+        featTitle: 'Alles, was Sie für Ihre Urlaubsplanung brauchen',
+        featSub: 'In wenigen Minuten startklar: Mitarbeiterliste importieren, Link versenden und das System rechnet für Sie.',
+        feat1Title: 'Automatische Stunden- & Teilzeitberechnung',
+        feat1Desc: 'Unterstützt 5-, 6- oder 7-Tage-Wochen, individuelle Tageszeiten, gesetzliche/regionale Feiertage und Vorjahresübertrag.',
+        feat2Title: 'Gesamtübersicht & Engpass-Schwellenwert',
+        feat2Desc: 'Das ganze Jahr auf einen Blick: Legen Sie fest, ab wie vielen gleichzeitigen Abwesenheiten eine rote Warnung erscheint.',
+        feat3Title: 'Inkompatible Gruppen <span class="tag-pro">PRO</span>',
+        feat3Desc: 'Gruppieren Sie Kollegen, die nicht gleichzeitig fehlen dürfen: Das Board markiert jeden Konflikt sofort.',
+        feat4Title: 'Automatische Rotation & „15er-Puzzle“ <span class="tag-pro">PRO</span>',
+        feat4Desc: 'Erstellen Sie rotierende 1- oder 2-Wochen-Blöcke per Klick und verschieben Sie diese kaskadierend auf der Zeitleiste.',
+        feat5Title: 'Stundenübersicht & PDF-Druck',
+        feat5Desc: 'Vollständige Auswertung mit Anspruch, geplanten Stunden, Reststunden und Vorjahr – filterbar und als PDF druckbar.',
+        feat6Title: 'OTP-Login & White-Label',
+        feat6Desc: 'Passen Sie das Portal mit Firmenlogo und Namen an. Anmeldung per E-Mail-OTP ohne Softwareinstallation.',
 
-      window.location.href = 'mailto:' + LANDING_CONFIG.vendorEmail + '?subject=' + subject + '&body=' + body;
+        /* Datenschutz & Datensicherheit */
+        pfTitle: 'Datenschutz und Datensicherheit',
+        pfLead: 'Die Daten Ihrer Mitarbeiter bleiben unter Ihrer Kontrolle.',
+        pfDesc: 'TeamOff Sync ist nach den Grundsätzen der Datenminimierung und Privacy by Design konzipiert, mit einer klaren Trennung zwischen Unternehmensdaten und der externen Berechnungs-Engine.',
+        pfSubHead: 'Wie wir Informationen schützen:',
+        pfLi1: '<strong>Getrennte Stammdaten:</strong> Namen, E-Mail-Adressen und Identifikationsdaten der Mitarbeiter werden in der Google-Tabelle des Kunden verwaltet und bei normalen Berechnungen nicht an die Vendor-Engine übertragen.',
+        pfLi2: '<strong>Verarbeitung ohne Einzelidentifikatoren:</strong> Die Remote-Engine erhält ausschließlich die Werte und technischen Parameter, die für die angeforderten Berechnungen erforderlich sind.',
+        pfLi3: '<strong>Keine Verknüpfung zwischen Mitarbeitern:</strong> Berechnungsanfragen sind unabhängig und verwenden keine dauerhaften Kennungen einzelner Beschäftigter.',
+        pfLi4: '<strong>Keine Speicherung von Berechnungsdaten:</strong> Payloads und Einzelergebnisse werden nicht in Archiven oder Datenbanken des Vendors gespeichert.',
+        pfLi5: '<strong>Funktionstrennung:</strong> Das Vendor-System verwaltet Lizenzen und technische Prüfungen, ohne direkt auf die Stammdaten in den Google-Tabellen der Kunden zuzugreifen.',
+        pfSideTitle: 'Transparenz und Verantwortung',
+        pfSideP1: 'Der Kunde behält die Kontrolle über die in seiner eigenen Google-Umgebung eingegebenen Daten. Remote-Verarbeitungen sind auf die von der Software angeforderten Funktionen beschränkt.',
+        pfSideP2: 'Die technische Konfiguration ist darauf ausgelegt, die für den Anbieter zugänglichen Informationen zu minimieren und die Exposition von Mitarbeiterdaten zu begrenzen.',
+        pfSideP3: 'Die Einordnung der datenschutzrechtlichen Rollen sowie etwaiger DSGVO-Pflichten hängt von der konkreten Nutzung des Dienstes und den tatsächlich durchgeführten Verarbeitungen ab.',
+        pfSideLink: 'Weitere Informationen finden Sie in unserer <a href="#privacy">Datenschutzerklärung</a>.',
 
-      showFeedback(
-        '<strong>Richiesta preparata per il piano ' + piano + '!</strong><br>' +
-        'Se il tuo client di posta non si è aperto automaticamente, invia una email a <strong>' + LANDING_CONFIG.vendorEmail + '</strong> indicando:<br>' +
-        '&bull; Piano: <strong>' + prezzoStr + '</strong><br>' +
-        '&bull; Azienda: <strong>' + azienda + '</strong><br>' +
-        '&bull; Email Admin: <strong>' + email + '</strong><br><br>' +
-        'Riceverai subito le istruzioni di pagamento e, a saldo avvenuto, la chiave e il link al tuo foglio.',
-        true
-      );
-    }
-  </script>
-
-</body>
-</html>
+        /* Pricing */
+        priceTitle: 'Wählen Sie Ihren Tarif — Einführungsangebot',
+        priceSub: 'Fester Jahrespreis pro Unternehmen. Keine Mehrkosten bei Neueinstellungen.',
+        planTrialBadge: 'Sofortige Aktivierung',
+        planTrialDesc: 'Testen Sie das System vorab auf Ihrem eigenen Drive',
+        planTrialUnit: '/ 30 Tage',
+        planTrialSub: 'Keine Kreditkarte erforderlich',
+        planTrialLi1: 'Sofortige Kopie der Master-Datei auf Ihr Drive',
+        planTrialLi2: 'Lizenzschlüssel sofort per E-Mail',
+        planTrialLi3: 'Urlaubskalender & automatische Stundenberechnung',
+        planTrialLi4: 'Gesamtübersicht & Engpass-Warnung',
+        planTrialLi5: 'PDF-Druck / Export',
+        planTrialLi6: 'Inkompatible Gruppen & Automatische Rotation',
+        planTrialBtn: 'Gratis-Demo jetzt starten',
+        planStdBadge: 'Einführungspreis',
+        planStdDesc: 'Ideal für kleine Teams und Kanzleien/Praxen',
+        planYearUnit: '/ Jahr',
+        planUnlimitedSub: 'Unbegrenzte Mitarbeiter & Admins',
+        planStdLi1: '12 Monate Lizenz ab Aktivierung',
+        planStdLi2: 'Unbegrenzte Mitarbeiter und Administratoren',
+        planStdLi3: 'Teilzeit-, Feiertags- & Lokale-Feiertags-Berechnung',
+        planStdLi4: 'Vollständige Stundenübersicht + <strong>PDF-Druck</strong>',
+        planStdLi5: 'Eigenes Firmenlogo & Firmenname (White-Label)',
+        planStdLi6: 'Inkompatible Gruppen (Abteilungs-Konfliktschutz)',
+        planStdLi7: 'Auto-Rotation + „15er-Puzzle“ Kaskaden-Timeline',
+        planStdBtn: 'Standard für 29€/Jahr anfragen',
+        planProRibbon: 'Beliebteste Wahl',
+        planProBadge: 'Einführungspreis &bull; Alles inklusive',
+        planProDesc: 'Für Unternehmen, Abteilungen & Schichtteams',
+        planProLi1: '<strong>Alle Funktionen des STANDARD-Tarifs</strong>',
+        planProLi2: '<strong>Drag &amp; Drop Inkompatible Gruppen:</strong> verhindert gleichzeitige Ausfälle von Schlüsselpersonen',
+        plan
