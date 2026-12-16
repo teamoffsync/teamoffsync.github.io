@@ -606,7 +606,7 @@
       <a href="#sicurezza" data-i18n="navSecurity">Dati &amp; Privacy</a>
       <a href="#prezzi" data-i18n="navPricing">Prezzi Lancio</a>
       <a href="#privacy" data-i18n="navPrivacy">Privacy Policy</a>
-      <select id="langSelector" class="lang-select" aria-label="Language">
+      <select id="langSelector" class="lang-select" aria-label="Language" onchange="setLandingLang(this.value)">
         <option value="it">🇮🇹 IT</option>
         <option value="en">🇬🇧 EN</option>
         <option value="es">🇪🇸 ES</option>
@@ -2431,4 +2431,432 @@
         planProDesc: 'Für Unternehmen, Abteilungen & Schichtteams',
         planProLi1: '<strong>Alle Funktionen des STANDARD-Tarifs</strong>',
         planProLi2: '<strong>Drag &amp; Drop Inkompatible Gruppen:</strong> verhindert gleichzeitige Ausfälle von Schlüsselpersonen',
-        plan
+        planProLi3: '<strong>Automatische Urlaubsrotation:</strong> plant Schichten über 1 oder 2 zusammenhängende Wochen',
+        planProLi4: '<strong>Interaktive „15er-Puzzle“-Timeline:</strong> Blöcke per Kaskade verschieben',
+        planProLi5: 'Priorisierter E-Mail-Support',
+        planProBtn: 'PRO für 59€/Jahr anfragen',
+        compTitle: 'Schneller Tarifvergleich',
+        compThFeat: 'Funktion',
+        compThDemo: 'DEMO (30 T.)',
+        compThStd: 'STANDARD (29€/J.)',
+        compThPro: 'PRO (59€/J.)',
+        compRow1: 'Anzahl Mitarbeiter & Admins',
+        compUnlimited: 'Unbegrenzt',
+        compRow2: 'Automatische Berechnung von Stunden, Teilzeit & Feiertagen',
+        compRow3: 'Gesamtübersicht mit farblichem Engpass-Alarm',
+        compRow4: 'White-Label (Firmenlogo & Name) & E-Mail-Einladungen',
+        compRow5: 'Unbegrenzte Stundenübersicht & PDF-Druck',
+        compPreview: 'Vorschau',
+        compRow6: 'Inkompatible Gruppen (Überschneidungen verhindern)',
+        compRow7: 'Automatische Rotationsplanung (1 oder 2 Wochen)',
+        compRow8: 'Interaktive Kaskaden-Zeitleiste („15er-Puzzle“)',
+
+        /* Vollständige Datenschutzerklärung */
+        privTitle: 'Informationen zur Verarbeitung personenbezogener Daten',
+        privSub: 'Datenschutzerklärung – TeamOff Sync gemäß Verordnung (EU) 2016/679 („DSGVO“).',
+        privDocTitle: 'Datenschutzerklärung – TeamOff Sync',
+        privDocDate: 'Letzte Aktualisierung: 16. Dezember 2026',
+        privIntro1: 'Diese Datenschutzerklärung beschreibt, wie der Anbieter von TeamOff Sync (nachfolgend „Vendor“) personenbezogene Daten von Nutzern erhebt und verarbeitet, welche die Website besuchen, eine Testversion anfordern, eine Lizenz erwerben oder die Software nutzen.',
+        privIntro2: 'Die Verarbeitung erfolgt im Einklang mit der Verordnung (EU) 2016/679 („DSGVO“) und dem geltenden italienischen Recht.',
+        privH1: '1. Verantwortlicher',
+        privP1: 'Verantwortlicher für die über die Website sowie für die kaufmännische und administrative Verwaltung von TeamOff Sync erhobenen personenbezogenen Daten ist:',
+        privLi1_1: '<strong>Verantwortlicher:</strong> Alexander Colla',
+        privLi1_2: '<strong>Steuernummer:</strong> CLLLND80D05H620O',
+        privLi1_3: '<strong>Sitz / Berufsanschrift:</strong> Via Vittorio Veneto 19 ì, Rovigo, Italien',
+        privLi1_4: '<strong>Kontakt-E-Mail:</strong> <a href="mailto:teamoffsync@gmail.com">teamoffsync@gmail.com</a>',
+        privLi1_5: '<strong>Website:</strong> <a href="https://teamoffsync.github.io/" target="_blank">https://teamoffsync.github.io/</a>',
+        privP1b: 'Für Anfragen zum Datenschutz kann die oben angegebene E-Mail-Adresse genutzt werden.',
+        privH2: '2. Arten der verarbeiteten Daten',
+        privP2: 'Der Vendor kann folgende Datenkategorien verarbeiten.',
+        privH2_1: '2.1 Über die Website erhobene Daten',
+        privP2_1: 'Wenn ein Nutzer Informationen, eine Testversion oder eine Lizenz anfordert, können erhoben werden:',
+        privLi2_1a: 'Vor- und Nachname der Kontaktperson;',
+        privLi2_1b: 'Unternehmensbezeichnung;',
+        privLi2_1c: 'E-Mail-Adresse des Administrators oder Ansprechpartners;',
+        privLi2_1d: 'freiwillig im Kontaktformular eingetragene Hinweise;',
+        privLi2_1e: 'etwaige E-Mail-Korrespondenz.',
+        privH2_2: '2.2 Lizenzbezogene Daten',
+        privP2_2a: 'Zur Verwaltung von Aktivierung und Betrieb der TeamOff-Sync-Lizenzen können verarbeitet werden:',
+        privLi2_2a: 'Kundencode;',
+        privLi2_2b: 'Lizenzschlüssel;',
+        privLi2_2c: 'zugehöriger Lizenzplan;',
+        privLi2_2d: 'Aktivierungs- und Ablaufdatum;',
+        privLi2_2e: 'Lizenzstatus;',
+        privLi2_2f: 'technische ID der verknüpften Google-Tabelle;',
+        privLi2_2g: 'Datum der letzten technischen Prüfung;',
+        privLi2_2h: 'Zähler der Prüf- oder Nutzungsanfragen;',
+        privLi2_2i: 'technische Vermerke zur Dienstverwaltung.',
+        privP2_2b: 'Diese Daten dienen der Identifikation der Installation, der Lizenzprüfung und der Kundenbetreuung.',
+        privH2_3: '2.3 Technische Nutzungsdaten',
+        privP2_3a: 'Beim Besuch der Website können technisch erforderliche Daten wie IP-Adressen, Browserinformationen, Zeitstempel und Verbindungsdaten erfasst werden.',
+        privP2_3b: 'Die tatsächliche Erhebung hängt von den eingesetzten Hosting-, Sicherheits- und Monitoring-Diensten ab.',
+        privH3: '3. Zwecke und Rechtsgrundlagen der Verarbeitung',
+        privP3: 'Die Daten werden zu folgenden Zwecken verarbeitet:',
+        privH3_A: 'A. Bearbeitung von Anfragen und Kontakten',
+        privLi3_A1: 'Beantwortung von Informationsanfragen;',
+        privLi3_A2: 'Bearbeitung von Gratis-Demo-Anfragen;',
+        privLi3_A3: 'Erläuterung von Softwarefunktionen.',
+        privP3_A: '<strong>Rechtsgrundlage:</strong> vorvertragliche Maßnahmen auf Anfrage der betroffenen Person (Art. 6 Abs. 1 lit. b DSGVO) oder berechtigtes Interesse an der Bearbeitung eingehender Anfragen (Art. 6 Abs. 1 lit. f DSGVO).',
+        privH3_B: 'B. Lizenz- und Vertragsverwaltung',
+        privLi3_B1: 'Aktivierung und Prüfung von Lizenzen;',
+        privLi3_B2: 'Verwaltung von Laufzeit und Ablauf;',
+        privLi3_B3: 'Überprüfung der ordnungsgemäßen Funktion;',
+        privLi3_B4: 'technischer Support;',
+        privLi3_B5: 'Verlängerungen und administrative Mitteilungen.',
+        privP3_B: '<strong>Rechtsgrundlage:</strong> Vertragserfüllung oder vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).',
+        privH3_C: 'C. Steuerliche und administrative Pflichten',
+        privLi3_C1: 'Erfüllung buchhalterischer, steuerlicher und administrativer Pflichten;',
+        privLi3_C2: 'Aufbewahrung gesetzlich vorgeschriebener Unterlagen.',
+        privP3_C: '<strong>Rechtsgrundlage:</strong> Erfüllung rechtlicher Verpflichtungen (Art. 6 Abs. 1 lit. c DSGVO).',
+        privH3_D: 'D. Sicherheit und Missbrauchsprävention',
+        privLi3_D1: 'Prüfung der Lizenzgültigkeit;',
+        privLi3_D2: 'Verhinderung unbefugter Nutzung;',
+        privLi3_D3: 'Gewährleistung von Sicherheit und Integrität des Dienstes.',
+        privP3_D: '<strong>Rechtsgrundlage:</strong> berechtigtes Interesse des Verantwortlichen (Art. 6 Abs. 1 lit. f DSGVO) nach Interessenabwägung.',
+        privH3_E: 'E. Werbliche Mitteilungen',
+        privP3_E1: 'Werbliche Mitteilungen, die nicht für die Vertragsabwicklung erforderlich sind, erfolgen nur unter den gesetzlichen Voraussetzungen.',
+        privP3_E2: 'Sofern erforderlich, wird eine gesonderte, jederzeit widerrufliche Einwilligung eingeholt.',
+        privH4: '4. Architektur von TeamOff Sync und Umgang mit Mitarbeiterdaten',
+        privP4_1: 'TeamOff Sync besteht aus einer Client-Umgebung in der Google-Umgebung des Kunden und einer vom Vendor betriebenen Remote-Berechnungs-Engine.',
+        privP4_2: 'Die Architektur folgt den Prinzipien der Datenminimierung und Privacy by Design.',
+        privH4_1: '4.1 In der Kundenumgebung gespeicherte Daten',
+        privP4_1a: 'Identifikationsdaten der Mitarbeiter (Namen, E-Mail-Adressen) werden in der Google-Umgebung des Kunden über die Tabelle und zugehörige Skripte verwaltet.',
+        privP4_1b: 'Der Vendor greift nicht direkt auf die Stammdaten in den Google-Tabellen der Kunden zu.',
+        privH4_2: '4.2 An die Remote-Engine übermittelte Daten',
+        privP4_2a: 'Zur Ausführung der Funktionen übermittelt der Client ausschließlich technische Werte und Berechnungsparameter (Daten, Arbeitszeiten, Minuten, Stundenkonten).',
+        privP4_2b: 'Normale Berechnungsanfragen enthalten weder Namen noch E-Mail-Adressen oder Einzelkennungen von Mitarbeitern.',
+        privP4_2c: 'Die Engine verfügt über keine Zuordnungstabelle zwischen übermittelten Datensätzen und Mitarbeitern des Kunden.',
+        privH4_3: '4.3 Verarbeitung und Nichtspeicherung von Payloads',
+        privP4_3a: 'Berechnungsanfragen werden während der Einzelausführung verarbeitet und die Ergebnisse an den Client zurückgegeben.',
+        privP4_3b: 'Gemäß der technischen Konfiguration gilt:',
+        privLi4_3a: 'Berechnungs-Payloads werden nicht in Tabellen, Datenbanken oder Archiven des Vendors gespeichert;',
+        privLi4_3b: 'Einzelergebnisse werden nicht aufbewahrt;',
+        privLi4_3c: 'es werden keine dauerhaften Einzelkennungen gespeichert;',
+        privLi4_3d: 'Anfragen werden nicht über Mitarbeiterkennungen verknüpft.',
+        privP4_3c: 'Der Vendor speichert getrennt davon die für die Lizenzverwaltung erforderlichen technischen und administrativen Daten.',
+        privH4_4: '4.4 Authentifizierung und Versand von Einladungen',
+        privP4_4a: 'Der Versand von OTP-Codes und Einladungen erfolgt über Skripte in der Google-Umgebung des Kunden unter Nutzung des E-Mail-Dienstes des Kundenkontos.',
+        privP4_4b: 'Diese Vorgänge laufen nicht über die Remote-Engine des Vendors.',
+        privH4_5: '4.5 Datenschutzrollen bei der Softwarenutzung',
+        privP4_5a: 'Der Kunde nutzt TeamOff Sync in seiner Organisation und bleibt verantwortlich für die Verarbeitung der Daten seiner Beschäftigten, deren Zwecke und die Informationspflichten.',
+        privP4_5b: 'Die Einordnung des Vendors hinsichtlich der Remote-Verarbeitung ist anhand der konkreten Dienstausgestaltung, der Weisungen des Kunden und der Art der Daten zu bewerten.',
+        privP4_5c: 'Die Nichtübermittlung direkter Identifikatoren und die Nichtspeicherung von Payloads sind Minimierungsmaßnahmen, schließen DSGVO-Pflichten jedoch nicht automatisch aus.',
+        privH5: '5. Erforderlichkeit der Datenbereitstellung',
+        privP5_1: 'Die Angabe der für Anfragen, Testversionen oder Lizenzen erforderlichen Daten ist notwendig, um diese Leistungen bereitzustellen.',
+        privP5_2: 'Ohne diese Angaben kann der Vendor die Anfrage ggf. nicht beantworten, die Lizenz aktivieren oder Support leisten.',
+        privP5_3: 'Freiwillige Zusatzangaben sind nicht verpflichtend.',
+        privH6: '6. Verarbeitungsmodalitäten und Sicherheitsmaßnahmen',
+        privP6_1: 'Die Verarbeitung erfolgt elektronisch mit technischen und organisatorischen Maßnahmen zum Schutz vor unbefugtem Zugriff, Verlust oder Veränderung.',
+        privP6_2: 'Der Vendor setzt u. a. folgende Maßnahmen ein:',
+        privLi6_1: 'Trennung zwischen kaufmännischen Daten und Berechnungsdaten;',
+        privLi6_2: 'Zugriffsbeschränkung auf administrative Informationen;',
+        privLi6_3: 'Lizenzverwaltung über dedizierte Schlüssel;',
+        privLi6_4: 'Minimierung übermittelter Informationen;',
+        privLi6_5: 'keine Speicherung von Berechnungs-Payloads;',
+        privLi6_6: 'Schutz der Verwaltungsumgebungen und -werkzeuge.',
+        privP6_3: 'Die Maßnahmen werden regelmäßig überprüft und angepasst.',
+        privH7: '7. Empfänger der Daten',
+        privP7_1: 'Daten können von Dienstleistern verarbeitet werden, die für Betrieb von Website und Software erforderlich sind:',
+        privP7_2: 'Hierzu zählen insbesondere:',
+        privLi7_1: 'Google LLC und verbundene Unternehmen für genutzte Google-Dienste (Apps Script, Sheets, Drive, E-Mail);',
+        privLi7_2: 'Hosting- und Infrastrukturanbieter der Website;',
+        privLi7_3: 'Steuer-, Verwaltungs- und Rechtsberater;',
+        privLi7_4: 'öffentliche Behörden im gesetzlichen Rahmen.',
+        privP7_3: 'Auftragsverarbeiter werden gemäß den geltenden rechtlichen Vorgaben verpflichtet.',
+        privP7_4: 'Personenbezogene Daten werden nicht verkauft oder zu eigenen Werbezwecken an Dritte weitergegeben.',
+        privH8: '8. Datenübermittlung außerhalb des Europäischen Wirtschaftsraums',
+        privP8_1: 'Der Einsatz technischer Dienste Dritter kann Übermittlungen in Länder außerhalb des EWR mit sich bringen.',
+        privP8_2: 'In solchen Fällen prüft der Vendor die Einhaltung der DSGVO durch Angemessenheitsbeschlüsse oder geeignete Garantien gemäß Art. 44 ff. DSGVO.',
+        privP8_3: 'Ergänzend wird auf die Datenschutz- und Vertragsunterlagen der jeweiligen Anbieter verwiesen.',
+        privH9: '9. Speicherdauer',
+        privP9_1: 'Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist:',
+        privLi9_1: '<strong>Informationsanfragen:</strong> für die Dauer der Bearbeitung und anschließenden Kommunikation.',
+        privLi9_2: '<strong>Gratis-Demo-Anfragen:</strong> für die Testdauer und den anschließenden Zeitraum zur Bearbeitung.',
+        privLi9_3: '<strong>Lizenzdaten:</strong> für die Vertragsdauer und die anschließende Frist zur Klärung etwaiger Ansprüche.',
+        privLi9_4: '<strong>Steuer- und Buchhaltungsunterlagen:</strong> gemäß den gesetzlichen Aufbewahrungsfristen.',
+        privLi9_5: '<strong>Technische Sicherheitsdaten:</strong> nur für den sicherheitstechnisch erforderlichen Zeitraum.',
+        privP9_2: 'Payloads und Einzelergebnisse der Remote-Berechnungen werden nicht in Archiven des Vendors gespeichert.',
+        privH10: '10. Cookies und Tracking-Technologien',
+        privP10_1: 'Die Website kann technisch notwendige Cookies verwenden.',
+        privP10_2: 'Der Einsatz nicht zwingend erforderlicher Analyse-, Profiling- oder Drittanbieter-Cookies richtet sich nach den geltenden Vorschriften.',
+        privP10_3: 'Sofern erforderlich, wird eine Einwilligung über ein Präferenz-Management eingeholt.',
+        privP10_4: 'Einzelheiten sind ggf. einer gesonderten Cookie-Richtlinie zu entnehmen.',
+        privH11: '11. Rechte der betroffenen Personen',
+        privP11_1: 'Betroffene Personen haben nach Maßgabe der DSGVO folgende Rechte:',
+        privLi11_1: 'Auskunft über ihre personenbezogenen Daten;',
+        privLi11_2: 'Berichtigung unrichtiger Daten;',
+        privLi11_3: 'Löschung der Daten unter den gesetzlichen Voraussetzungen;',
+        privLi11_4: 'Einschränkung der Verarbeitung;',
+        privLi11_5: 'Widerspruch gegen die Verarbeitung;',
+        privLi11_6: 'Datenübertragbarkeit, sofern anwendbar;',
+        privLi11_7: 'Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft.',
+        privP11_2: 'Anfragen können an die in Abschnitt 1 genannte E-Mail-Adresse gerichtet werden.',
+        privP11_3: 'Zudem besteht ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).',
+        privH12: '12. Verarbeitungen bezüglich Mitarbeitern von Kundenunternehmen',
+        privP12_1: 'Unternehmen, die TeamOff Sync nutzen, sind selbst dafür verantwortlich, die Rechtmäßigkeit der Verarbeitung ihrer Mitarbeiterdaten zu prüfen und ihre Beschäftigten gesetzmäßig zu informieren.',
+        privP12_2: 'Der Kunde hat sicherzustellen, dass die Nutzung mit internen Richtlinien sowie dem Arbeits- und Datenschutzrecht vereinbar ist.',
+        privP12_3: 'Diese Erklärung ersetzt nicht die Datenschutzhinweise, die jedes Unternehmen seinen eigenen Mitarbeitern bereitstellen muss.',
+        privH13: '13. Änderungen dieser Datenschutzerklärung',
+        privP13_1: 'Der Vendor behält sich vor, diese Datenschutzerklärung bei rechtlichen, technischen oder organisatorischen Änderungen anzupassen.',
+        privP13_2: 'Die aktualisierte Fassung wird auf dieser Seite mit dem Datum der letzten Aktualisierung veröffentlicht.',
+        privP13_3: 'Für weitere Informationen wenden Sie sich bitte an die in Abschnitt 1 genannten Kontaktdaten.',
+
+        /* Kontakt & Modal */
+        contactTitle: 'Noch Fragen vor der Aktivierung?',
+        contactDesc: 'Starten Sie jetzt Ihre <strong>30-tägige Gratis-Demo</strong> oder schreiben Sie uns, um direkt den Tarif Standard (29€/Jahr) oder PRO (59€/Jahr) zu aktivieren.',
+        contactWriteBtn: 'E-Mail an teamoffsync@gmail.com',
+        footerBrand: '<strong>TeamOff Sync</strong> &mdash; Privacy-First Urlaubsverwaltung für Unternehmen',
+        footHome: 'Startseite',
+        footPrices: 'Preise',
+        footContact: 'Kontakt',
+        modLblPlan: 'Gewählter Tarif',
+        modOptTrial: 'Gratis DEMO-Test (30 Tage — 0€)',
+        modOptStd: 'STANDARD (12 Monate — 29€/Jahr Einführungspreis)',
+        modOptPro: 'PRO (12 Monate — 59€/Jahr Einführungspreis)',
+        modLblCompany: 'Firmenname / Kanzlei *',
+        modPhCompany: 'z. B. Müller GmbH',
+        modLblEmail: 'Geschäftliche E-Mail Admin Master *',
+        modPhEmail: 'max.mustermann@firma.de',
+        modLblNotes: 'Anmerkungen oder Fragen (optional)',
+        modPhNotes: 'z. B. Rechnungsdaten oder ungefähre Mitarbeiterzahl...',
+        modPrivacyCheck: 'Ich habe die <a href="#privacy" onclick="chiudiModalePiano()" style="color: var(--teal);">Datenschutzerklärung</a> gelesen und akzeptiere sie für die Lizenzaktivierung und -verwaltung.',
+        modTrialTitle: 'Gratis-DEMO aktivieren (30 Tage)',
+        modTrialSub: 'Sofortige Erstellung: Sie erhalten Ihren Trial-Schlüssel und Ihre persönliche Tabellenkopie umgehend per E-Mail.',
+        modTrialBtn: 'Demo jetzt erstellen',
+        modStdTitle: 'Tarif STANDARD anfragen (29€/Jahr)',
+        modStdSub: 'Anfrage senden: Sie erhalten die Zahlungsdaten per E-Mail und nach Zahlungseingang Ihren Lizenzschlüssel samt Tabellen-Link.',
+        modStdBtn: 'Tarif STANDARD anfragen (29€)',
+        modProTitle: 'Tarif PRO anfragen (59€/Jahr)',
+        modProSub: 'Anfrage senden: Sie erhalten die Zahlungsdaten per E-Mail und nach Zahlungseingang Ihren PRO-Schlüssel samt Tabellen-Link.',
+        modProBtn: 'Tarif PRO anfragen (59€)',
+        errCompany: 'Bitte geben Sie den Namen Ihres Unternehmens an.',
+        errEmail: 'Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein.',
+        errPrivacy: 'Bitte bestätigen Sie die Datenschutzerklärung.',
+        btnCreating: 'Schlüssel und Tabelle werden erstellt...',
+        errActivation: 'Fehler bei der Aktivierung: ',
+        errRetry: 'bitte versuchen Sie es gleich erneut.',
+        errServer: 'Aktivierungsserver nicht erreichbar. Bitte schreiben Sie an ',
+        okTrialHtml: '<strong>Demo erfolgreich aktiviert!</strong><br>Kundencode: <strong>{code}</strong><br>Lizenzschlüssel: <code>{key}</code><br><br>Wir haben eine E-Mail mit den Aktivierungsdaten an <strong>{email}</strong> gesendet.',
+        okOpenSheet: '<br><a href="{url}" target="_blank" style="color:#065f46;font-weight:bold;">Master-Tabelle jetzt öffnen &rarr;</a>',
+        mailSubOrder: 'Aktivierungsanfrage Tarif {plan} - {company}',
+        mailBodyOrder: 'Hallo TeamOff Sync,\n\nich möchte eine Jahreslizenz aktivieren:\n- Gewählter Tarif: {plan} — {price}\n- Unternehmen: {company}\n- E-Mail Admin Master: {email}\n{notesLine}\nBitte senden Sie mir die Zahlungsinformationen zu, damit ich anschließend den Lizenzschlüssel und den Link zur Tabelle erhalte.\n\nVielen Dank.',
+        mailNotesPrefix: '- Anmerkungen: ',
+        priceStrStd: '29€/Jahr (STANDARD Einführungsangebot)',
+        priceStrPro: '59€/Jahr (PRO Einführungsangebot)',
+        okOrderHtml: '<strong>Anfrage für den Tarif {plan} vorbereitet!</strong><br>Falls sich Ihr E-Mail-Programm nicht automatisch geöffnet hat, senden Sie bitte eine E-Mail an <strong>{vendor}</strong> mit:<br>&bull; Tarif: <strong>{price}</strong><br>&bull; Unternehmen: <strong>{company}</strong><br>&bull; Admin-E-Mail: <strong>{email}</strong><br><br>Sie erhalten umgehend die Zahlungsinformationen und nach Eingang Ihren Lizenzschlüssel.'
+      }
+    };
+
+    const LANG_KEY = 'teamoff_landing_lang';
+    let currentLang = (function () {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved && I18N[saved]) return saved;
+      } catch (e) {}
+      const nav = String(navigator.language || 'it').toLowerCase().slice(0, 2);
+      return I18N[nav] ? nav : 'it';
+    })();
+
+    const $ = (id) => document.getElementById(id);
+
+    function t(key, vars) {
+      const dict = I18N[currentLang] || I18N.it;
+      let str = (dict[key] !== undefined) ? dict[key] : (I18N.it[key] || key);
+      if (vars && typeof str === 'string') {
+        Object.keys(vars).forEach(function (k) {
+          str = str.split('{' + k + '}').join(String(vars[k]));
+        });
+      }
+      return str;
+    }
+
+    function applyLandingTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t('metaTitle');
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t('metaDesc'));
+
+      if ($('langSelector')) $('langSelector').value = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+        el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+      });
+
+      if ($('planModal').style.display === 'flex') {
+        aggiornaTestiModale();
+      }
+    }
+
+    function setLandingLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLandingTranslations();
+    }
+
+    // Il cambio lingua è collegato con onchange sul menu a tendina.
+    // Le traduzioni si applicano subito, anche se la pagina è già stata caricata.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applyLandingTranslations);
+    } else {
+      applyLandingTranslations();
+    }
+
+    function apriLightbox(src, caption) {
+      $('lightboxImg').src = src;
+      $('lightboxCaption').textContent = caption || '';
+      $('lightboxModal').style.display = 'flex';
+    }
+
+    function chiudiLightbox() {
+      $('lightboxModal').style.display = 'none';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        chiudiLightbox();
+        chiudiModalePiano();
+      }
+    });
+
+    function apriModalePiano(piano) {
+      $('inpPianoSel').value = piano || 'TRIAL';
+      $('modalFeedback').style.display = 'none';
+      $('modalFeedback').className = 'modal-feedback';
+      aggiornaTestiModale();
+      $('planModal').style.display = 'flex';
+    }
+
+    function chiudiModalePiano() {
+      $('planModal').style.display = 'none';
+    }
+
+    function aggiornaTestiModale() {
+      const piano = $('inpPianoSel').value;
+      const btn = $('btnSubmitPiano');
+      if (piano === 'TRIAL') {
+        $('modalPlanTitle').textContent = t('modTrialTitle');
+        $('modalPlanSubtitle').textContent = t('modTrialSub');
+        $('fgNoteAcquisto').style.display = 'none';
+        btn.className = 'btn btn-navy';
+        btn.textContent = t('modTrialBtn');
+      } else if (piano === 'STANDARD') {
+        $('modalPlanTitle').textContent = t('modStdTitle');
+        $('modalPlanSubtitle').textContent = t('modStdSub');
+        $('fgNoteAcquisto').style.display = 'flex';
+        btn.className = 'btn';
+        btn.textContent = t('modStdBtn');
+      } else {
+        $('modalPlanTitle').textContent = t('modProTitle');
+        $('modalPlanSubtitle').textContent = t('modProSub');
+        $('fgNoteAcquisto').style.display = 'flex';
+        btn.className = 'btn btn-coral';
+        btn.textContent = t('modProBtn');
+      }
+    }
+
+    function showFeedback(html, isOk) {
+      const fb = $('modalFeedback');
+      fb.innerHTML = html;
+      fb.className = 'modal-feedback ' + (isOk ? 'ok' : 'err');
+      fb.style.display = 'block';
+    }
+
+    async function inviaRichiestaPiano() {
+      const piano = $('inpPianoSel').value;
+      const azienda = $('inpAzienda').value.trim();
+      const email = $('inpEmailAdmin').value.trim().toLowerCase();
+      const note = $('inpNoteAcquisto').value.trim();
+
+      if (!azienda) {
+        showFeedback(t('errCompany'), false);
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFeedback(t('errEmail'), false);
+        return;
+      }
+      if (!$('chkPrivacyModal').checked) {
+        showFeedback(t('errPrivacy'), false);
+        return;
+      }
+
+      // FLUSSO 1: DEMO GRATUITA IMMEDIATA TRAMITE BACKEND
+      if (piano === 'TRIAL') {
+        const btn = $('btnSubmitPiano');
+        btn.disabled = true;
+        btn.textContent = t('btnCreating');
+
+        try {
+          const resp = await fetch(LANDING_CONFIG.serverWebAppUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'creaLicenzaDaLanding',
+              landingSecret: LANDING_CONFIG.landingSecret,
+              payload: {
+                piano: 'TRIAL',
+                azienda: azienda,
+                email: email,
+                lang: currentLang
+              }
+            })
+          });
+
+          const json = await resp.json();
+          btn.disabled = false;
+          btn.textContent = t('modTrialBtn');
+
+          if (!json.ok) {
+            showFeedback(t('errActivation') + (json.error || t('errRetry')), false);
+            return;
+          }
+
+          const d = json.data || {};
+          const htmlOk =
+            t('okTrialHtml', { code: d.codiceCliente || '', key: d.chiave || '', email: email }) +
+            (d.copiedFileUrl ? t('okOpenSheet', { url: d.copiedFileUrl }) : '');
+          showFeedback(htmlOk, true);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = t('modTrialBtn');
+          showFeedback(t('errServer') + LANDING_CONFIG.vendorEmail, false);
+        }
+        return;
+      }
+
+      // FLUSSO 2: STANDARD (29€) O PRO (59€) -> INVIO RICHIESTA PER PAGAMENTO E CONSEGNA MANUALE
+      const prezzoStr = (piano === 'PRO') ? t('priceStrPro') : t('priceStrStd');
+      const notesLine = note ? (t('mailNotesPrefix') + note + '\n') : '';
+      const subject = encodeURIComponent(t('mailSubOrder', { plan: piano, company: azienda }));
+      const body = encodeURIComponent(t('mailBodyOrder', {
+        plan: piano,
+        price: prezzoStr,
+        company: azienda,
+        email: email,
+        notesLine: notesLine
+      }));
+
+      window.location.href = 'mailto:' + LANDING_CONFIG.vendorEmail + '?subject=' + subject + '&body=' + body;
+
+      showFeedback(
+        t('okOrderHtml', {
+          plan: piano,
+          vendor: LANDING_CONFIG.vendorEmail,
+          price: prezzoStr,
+          company: azienda,
+          email: email
+        }),
+        true
+      );
+    }
+  </script>
+
+</body>
+</html>
